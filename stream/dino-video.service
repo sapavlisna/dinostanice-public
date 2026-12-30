@@ -1,0 +1,12 @@
+[Unit]
+Description=DinoStanice – kódování streamu
+After=dino-scena.service
+BindsTo=dino-scena.service
+[Service]
+User=stream
+Environment=XDG_RUNTIME_DIR=/run/stream WAYLAND_DISPLAY=wayland-1 LIBVA_DRIVER_NAME=iHD
+ExecStart=/opt/stream/nahravani.sh
+Restart=always
+RestartSec=3
+[Install]
+WantedBy=multi-user.target

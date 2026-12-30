@@ -1,0 +1,14 @@
+[Unit]
+Description=DinoStanice – kreslení scény pro stream
+After=dinostanice.service
+[Service]
+User=stream
+EnvironmentFile=/etc/dino-stream.env
+Environment=XDG_RUNTIME_DIR=/run/stream WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDER_DRM_DEVICE=/dev/dri/renderD128 LIBVA_DRIVER_NAME=iHD
+RuntimeDirectory=stream
+RuntimeDirectoryMode=0711
+ExecStart=/usr/bin/sway -c /opt/stream/sway.conf
+Restart=always
+RestartSec=3
+[Install]
+WantedBy=multi-user.target

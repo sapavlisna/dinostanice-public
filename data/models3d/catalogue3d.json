@@ -1,0 +1,1612 @@
+[
+ {
+  "key": "trex3d",
+  "label": "Tyrannosaurus",
+  "motion": "walk",
+  "scene": "cretaceous",
+  "glb": "/models3d/trex3d.glb",
+  "texture": "/models3d/trex3d_texture.png",
+  "clips": {
+   "Attack": "Armature|TRex_Attack",
+   "Death": "Armature|TRex_Death",
+   "Idle": "Armature|TRex_Idle",
+   "Jump": "Armature|TRex_Jump",
+   "LieDown": "Armature|TRex_LieDown",
+   "LookAround": "Armature|TRex_LookAround",
+   "Run": "Armature|TRex_Run",
+   "Sit": "Armature|TRex_Sit",
+   "Sleep": "Armature|TRex_Sleep",
+   "Walk": "Armature|TRex_Walk"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle",
+   "jump": "Jump",
+   "run": "Run",
+   "look": "LookAround",
+   "sit": "Sit",
+   "lie": "LieDown",
+   "sleep": "Sleep",
+   "play": "Attack"
+  },
+  "pose": "Armature|TRex_Walk",
+  "size": 31.22,
+  "bump": "/models3d/trex3d_bump.png",
+  "material": {
+   "roughness": 0.72,
+   "bump": 1.0
+  },
+  "strideRate": [
+   0.11,
+   0.18
+  ]
+ },
+ {
+  "key": "velociraptor3d",
+  "label": "Velociraptor",
+  "motion": "walk",
+  "scene": "cretaceous",
+  "glb": "/models3d/velociraptor3d.glb",
+  "texture": "/models3d/velociraptor3d_texture.png",
+  "clips": {
+   "Attack": "Armature|Velociraptor_Attack",
+   "Death": "Armature|Velociraptor_Death",
+   "Idle": "Armature|Velociraptor_Idle",
+   "Jump": "Armature|Velociraptor_Jump",
+   "LieDown": "Armature|Velociraptor_LieDown",
+   "LookAround": "Armature|Velociraptor_LookAround",
+   "Run": "Armature|Velociraptor_Run",
+   "Sit": "Armature|Velociraptor_Sit",
+   "Sleep": "Armature|Velociraptor_Sleep",
+   "Walk": "Armature|Velociraptor_Walk"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle",
+   "jump": "Jump",
+   "run": "Run",
+   "look": "LookAround",
+   "sit": "Sit",
+   "lie": "LieDown",
+   "sleep": "Sleep",
+   "play": "Attack"
+  },
+  "pose": "Armature|Velociraptor_Walk",
+  "size": 13.59,
+  "bump": "/models3d/velociraptor3d_bump.png",
+  "material": {
+   "roughness": 0.72,
+   "bump": 1.0
+  },
+  "strideRate": [
+   0.3,
+   0.4
+  ]
+ },
+ {
+  "key": "triceratops3d",
+  "label": "Triceratops",
+  "motion": "walk",
+  "scene": "cretaceous",
+  "glb": "/models3d/triceratops3d.glb",
+  "texture": "/models3d/triceratops3d_texture.png",
+  "clips": {
+   "Attack": "Armature|Triceratops_Attack",
+   "Death": "Armature|Triceratops_Death",
+   "Idle": "Armature|Triceratops_Idle",
+   "Jump": "Armature|Triceratops_Jump",
+   "LieDown": "Armature|Triceratops_LieDown",
+   "LookAround": "Armature|Triceratops_LookAround",
+   "Run": "Armature|Triceratops_Run",
+   "Sit": "Armature|Triceratops_Sit",
+   "Sleep": "Armature|Triceratops_Sleep",
+   "Walk": "Armature|Triceratops_Walk"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle",
+   "jump": "Jump",
+   "run": "Run",
+   "look": "LookAround",
+   "sit": "Sit",
+   "lie": "LieDown",
+   "sleep": "Sleep",
+   "play": "Attack"
+  },
+  "pose": "Armature|Triceratops_Walk",
+  "size": 19.77,
+  "bump": "/models3d/triceratops3d_bump.png",
+  "material": {
+   "roughness": 0.72,
+   "bump": 1.0
+  },
+  "strideRate": [
+   0.12,
+   0.18
+  ]
+ },
+ {
+  "key": "stegosaurus3d",
+  "label": "Stegosaurus",
+  "motion": "walk",
+  "scene": "cretaceous",
+  "glb": "/models3d/stegosaurus3d.glb",
+  "texture": "/models3d/stegosaurus3d_texture.png",
+  "clips": {
+   "Attack": "Armature|Stegosaurus_Attack",
+   "Death": "Armature|Stegosaurus_Death",
+   "Idle": "Armature|Stegosaurus_Idle",
+   "Jump": "Armature|Stegosaurus_Jump",
+   "LieDown": "Armature|Stegosaurus_LieDown",
+   "LookAround": "Armature|Stegosaurus_LookAround",
+   "Run": "Armature|Stegosaurus_Run",
+   "Sit": "Armature|Stegosaurus_Sit",
+   "Sleep": "Armature|Stegosaurus_Sleep",
+   "Walk": "Armature|Stegosaurus_Walk"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle",
+   "jump": "Jump",
+   "run": "Run",
+   "look": "LookAround",
+   "sit": "Sit",
+   "lie": "LieDown",
+   "sleep": "Sleep",
+   "play": "Attack"
+  },
+  "pose": "Armature|Stegosaurus_Walk",
+  "size": 21.8,
+  "bump": "/models3d/stegosaurus3d_bump.png",
+  "material": {
+   "roughness": 0.72,
+   "bump": 1.0
+  },
+  "strideRate": [
+   0.12,
+   0.18
+  ]
+ },
+ {
+  "key": "parasaurolophus3d",
+  "label": "Parasaurolophus",
+  "motion": "walk",
+  "scene": "cretaceous",
+  "glb": "/models3d/parasaurolophus3d.glb",
+  "texture": "/models3d/parasaurolophus3d_texture.png",
+  "clips": {
+   "Attack": "Armature|Parasaurolophus_Attack",
+   "Death": "Armature|Parasaurolophus_Death",
+   "Idle": "Armature|Parasaurolophus_Idle",
+   "Jump": "Armature|Parasaurolophus_Jump",
+   "LieDown": "Armature|Parasaurolophus_LieDown",
+   "LookAround": "Armature|Parasaurolophus_LookAround",
+   "Run": "Armature|Parasaurolophus_Run",
+   "Sit": "Armature|Parasaurolophus_Sit",
+   "Sleep": "Armature|Parasaurolophus_Sleep",
+   "Walk": "Armature|Parasaurolophus_Walk"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle",
+   "jump": "Jump",
+   "run": "Run",
+   "look": "LookAround",
+   "sit": "Sit",
+   "lie": "LieDown",
+   "sleep": "Sleep",
+   "play": "Attack"
+  },
+  "pose": "Armature|Parasaurolophus_Walk",
+  "size": 12.88,
+  "bump": "/models3d/parasaurolophus3d_bump.png",
+  "material": {
+   "roughness": 0.72,
+   "bump": 1.0
+  },
+  "strideRate": [
+   0.14,
+   0.25
+  ]
+ },
+ {
+  "key": "apatosaurus3d",
+  "label": "Apatosaurus",
+  "motion": "walk",
+  "scene": "cretaceous",
+  "glb": "/models3d/apatosaurus3d.glb",
+  "texture": "/models3d/apatosaurus3d_texture.png",
+  "clips": {
+   "Attack": "Armature|Apatosaurus_Attack",
+   "Idle": "Armature|Apatosaurus_Idle",
+   "Jump": "Armature|Apatosaurus_Jump",
+   "LieDown": "Armature|Apatosaurus_LieDown",
+   "LookAround": "Armature|Apatosaurus_LookAround",
+   "Run": "Armature|Apatosaurus_Run",
+   "Sit": "Armature|Apatosaurus_Sit",
+   "Sleep": "Armature|Apatosaurus_Sleep",
+   "Walk": "Armature|Apatosaurus_Walk",
+   "Death": "Armature|Stegosaurus_Death"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle",
+   "jump": "Jump",
+   "run": "Run",
+   "look": "LookAround",
+   "sit": "Sit",
+   "lie": "LieDown",
+   "sleep": "Sleep",
+   "play": "Attack"
+  },
+  "pose": "Armature|Apatosaurus_Walk",
+  "size": 47.92,
+  "bump": "/models3d/apatosaurus3d_bump.png",
+  "material": {
+   "roughness": 0.72,
+   "bump": 1.0
+  },
+  "strideRate": [
+   0.04,
+   0.06
+  ]
+ },
+ {
+  "key": "drak3d",
+  "label": "Drak",
+  "motion": "fly",
+  "scene": "cretaceous",
+  "glb": "/models3d/drak3d.glb",
+  "texture": "/models3d/drak3d_texture.png",
+  "clips": {
+   "Death": "CharacterArmature|Death",
+   "Flying": "CharacterArmature|Fast_Flying",
+   "Idle": "CharacterArmature|Flying_Idle",
+   "Headbutt": "CharacterArmature|Headbutt",
+   "HitReact": "CharacterArmature|HitReact",
+   "No": "CharacterArmature|No",
+   "Punch": "CharacterArmature|Punch",
+   "Yes": "CharacterArmature|Yes"
+  },
+  "clipFor": {
+   "move": "Flying"
+  },
+  "pose": "CharacterArmature|Death",
+  "size": 2.41,
+  "bump": "/models3d/drak3d_bump.png",
+  "material": {
+   "roughness": 0.5,
+   "bump": 1.0
+  }
+ },
+ {
+  "key": "pteranodon3d",
+  "label": "Pteranodon",
+  "motion": "fly",
+  "scene": "cretaceous",
+  "glb": "/models3d/pteranodon3d.glb",
+  "texture": "/models3d/pteranodon3d_texture.png",
+  "clips": {
+   "Flying": "Flying",
+   "Sheet": "Sheet"
+  },
+  "clipFor": {
+   "move": "Flying"
+  },
+  "pose": "Sheet",
+  "size": 2.83,
+  "bump": "/models3d/pteranodon3d_bump.png",
+  "material": {
+   "roughness": 0.78,
+   "bump": 0.8
+  }
+ },
+ {
+  "key": "clownfish",
+  "label": "Klaunská rybka",
+  "motion": "swim",
+  "scene": "aquarium",
+  "glb": "/models3d/clownfish.glb",
+  "texture": "/models3d/clownfish_texture.png",
+  "clips": {
+   "Attack": "Fish_Armature|Attack",
+   "Death": "Fish_Armature|Death",
+   "Water": "Fish_Armature|Out_Of_Water",
+   "Fast": "Fish_Armature|Swimming_Fast",
+   "Impulse": "Fish_Armature|Swimming_Impulse",
+   "Normal": "Fish_Armature|Swimming_Normal"
+  },
+  "clipFor": {
+   "move": "Normal",
+   "fast": "Fast"
+  },
+  "pose": "Fish_Armature|Swimming_Normal",
+  "size": 4.94,
+  "bump": "/models3d/clownfish_bump.png",
+  "material": {
+   "roughness": 0.38,
+   "bump": 0.8
+  },
+  "strideRate": [
+   0.42,
+   0.56
+  ],
+  "stride": 0.6
+ },
+ {
+  "key": "shark",
+  "label": "Žralok",
+  "motion": "swim",
+  "scene": "aquarium",
+  "glb": "/models3d/shark.glb",
+  "texture": "/models3d/shark_texture.png",
+  "clips": {
+   "Bite": "SharkArmature|SharkArmature|SharkArmature|Swim_Bite|SharkArmature|Swim_Bite",
+   "Fast": "SharkArmature|SharkArmature|SharkArmature|Swim_Fast|SharkArmature|Swim_Fast",
+   "Swim": "SharkArmature|SharkArmature|SharkArmature|Swim|SharkArmature|Swim"
+  },
+  "clipFor": {
+   "move": "Swim",
+   "fast": "Fast"
+  },
+  "pose": "SharkArmature|SharkArmature|SharkArmature|Swim|SharkArmature|Swim",
+  "size": 5.43,
+  "bump": "/models3d/shark_bump.png",
+  "material": {
+   "roughness": 0.45,
+   "bump": 0.6
+  },
+  "strideRate": [
+   0.32,
+   0.42
+  ],
+  "stride": 0.65
+ },
+ {
+  "key": "puffer",
+  "label": "Čtverzubec",
+  "motion": "swim",
+  "scene": "aquarium",
+  "glb": "/models3d/puffer.glb",
+  "texture": "/models3d/puffer_texture.png",
+  "clips": {
+   "Attack": "Fish_Armature|Attack",
+   "Death": "Fish_Armature|Death",
+   "Water": "Fish_Armature|Out_Of_Water",
+   "Fast": "Fish_Armature|Swimming_Fast",
+   "Impulse": "Fish_Armature|Swimming_Impulse",
+   "Normal": "Fish_Armature|Swimming_Normal"
+  },
+  "clipFor": {
+   "move": "Normal",
+   "fast": "Fast"
+  },
+  "pose": "Fish_Armature|Swimming_Normal",
+  "size": 3.98,
+  "bump": "/models3d/puffer_bump.png",
+  "material": {
+   "roughness": 0.45,
+   "bump": 0.8
+  },
+  "strideRate": [
+   0.26,
+   0.36
+  ],
+  "stride": 0.5
+ },
+ {
+  "key": "swordfish",
+  "label": "Mečoun",
+  "motion": "swim",
+  "scene": "aquarium",
+  "glb": "/models3d/swordfish.glb",
+  "texture": "/models3d/swordfish_texture.png",
+  "clips": {
+   "Attack": "Fish_Armature|Attack",
+   "Death": "Fish_Armature|Death",
+   "Water": "Fish_Armature|Out_Of_Water",
+   "Fast": "Fish_Armature|Swimming_Fast",
+   "Impulse": "Fish_Armature|Swimming_Impulse",
+   "Normal": "Fish_Armature|Swimming_Normal"
+  },
+  "clipFor": {
+   "move": "Normal",
+   "fast": "Fast"
+  },
+  "pose": "Fish_Armature|Swimming_Normal",
+  "size": 6.28,
+  "bump": "/models3d/swordfish_bump.png",
+  "material": {
+   "roughness": 0.3,
+   "bump": 0.6
+  },
+  "strideRate": [
+   0.54,
+   0.68
+  ],
+  "stride": 0.75
+ },
+ {
+  "key": "lionfish",
+  "label": "Perutýn",
+  "motion": "swim",
+  "scene": "aquarium",
+  "glb": "/models3d/lionfish.glb",
+  "texture": "/models3d/lionfish_texture.png",
+  "clips": {
+   "Attack": "Fish_Armature|Attack",
+   "Death": "Fish_Armature|Death",
+   "Water": "Fish_Armature|Out_Of_Water",
+   "Fast": "Fish_Armature|Swimming_Fast",
+   "Impulse": "Fish_Armature|Swimming_Impulse",
+   "Normal": "Fish_Armature|Swimming_Normal"
+  },
+  "clipFor": {
+   "move": "Normal",
+   "fast": "Fast"
+  },
+  "pose": "Fish_Armature|Swimming_Normal",
+  "size": 6.36,
+  "bump": "/models3d/lionfish_bump.png",
+  "material": {
+   "roughness": 0.38,
+   "bump": 0.8
+  },
+  "strideRate": [
+   0.22,
+   0.32
+  ],
+  "stride": 0.5
+ },
+ {
+  "key": "manta",
+  "label": "Manta",
+  "motion": "swim",
+  "scene": "aquarium",
+  "glb": "/models3d/manta.glb",
+  "texture": "/models3d/manta_texture.png",
+  "clips": {
+   "Swim": "Armature|Swim"
+  },
+  "clipFor": {
+   "move": "Swim",
+   "fast": "Swim"
+  },
+  "pose": "Armature|Swim",
+  "size": 11.71,
+  "bump": "/models3d/manta_bump.png",
+  "material": {
+   "roughness": 0.5,
+   "bump": 0.7
+  },
+  "strideRate": [
+   0.2,
+   0.26
+  ],
+  "stride": 1.0
+ },
+ {
+  "key": "axolotl",
+  "label": "Axolotl",
+  "motion": "swim",
+  "scene": "aquarium",
+  "glb": "/models3d/axolotl.glb",
+  "texture": "/models3d/axolotl_texture.png",
+  "clips": {
+   "Sheet": "Sheet",
+   "Swim": "Swim"
+  },
+  "clipFor": {
+   "move": "Swim",
+   "fast": "Swim"
+  },
+  "pose": "Sheet",
+  "size": 2.0,
+  "bump": "/models3d/axolotl_bump.png",
+  "material": {
+   "roughness": 0.28,
+   "bump": 0.6
+  },
+  "strideRate": [
+   0.22,
+   0.34
+  ],
+  "stride": 0.55
+ },
+ {
+  "key": "turtle",
+  "label": "Mořská želva",
+  "motion": "swim",
+  "scene": "aquarium",
+  "glb": "/models3d/turtle.glb",
+  "texture": "/models3d/turtle_texture.png",
+  "clips": {
+   "Fast": "Fast",
+   "Sheet": "Sheet",
+   "Swim": "Swim"
+  },
+  "clipFor": {
+   "move": "Swim",
+   "fast": "Fast"
+  },
+  "pose": "Sheet",
+  "size": 3.08,
+  "bump": "/models3d/turtle_bump.png",
+  "material": {
+   "roughness": 0.5,
+   "bump": 0.9
+  },
+  "strideRate": [
+   0.2,
+   0.28
+  ],
+  "stride": 0.62
+ },
+ {
+  "key": "deer",
+  "label": "Srnka",
+  "motion": "walk",
+  "scene": "les",
+  "glb": "/models3d/deer.glb",
+  "texture": "/models3d/deer_texture.png",
+  "clips": {
+   "Headbutt": "Attack_Headbutt",
+   "Kick": "Attack_Kick",
+   "Death": "Death",
+   "Eating": "Eating",
+   "Gallop": "Gallop",
+   "Jump": "Gallop_Jump",
+   "Idle": "Idle",
+   "2": "Idle_2",
+   "Headlow": "Idle_Headlow",
+   "Left": "Idle_HitReact_Left",
+   "Right": "Idle_HitReact_Right",
+   "toIdle": "Jump_toIdle",
+   "Walk": "Walk"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle",
+   "jump": "Jump",
+   "run": "Gallop",
+   "look": "2",
+   "play": "Headbutt",
+   "eat": "Eating"
+  },
+  "pose": "Walk",
+  "size": 5.07,
+  "bump": "/models3d/deer_bump.png",
+  "material": {
+   "roughness": 0.88,
+   "bump": 1.1
+  },
+  "strideRate": [
+   0.42,
+   0.55
+  ]
+ },
+ {
+  "key": "fox",
+  "label": "Liška",
+  "motion": "walk",
+  "scene": "les",
+  "glb": "/models3d/fox.glb",
+  "texture": "/models3d/fox_texture.png",
+  "clips": {
+   "Attack": "Attack",
+   "Death": "Death",
+   "Eating": "Eating",
+   "Gallop": "Gallop",
+   "Jump": "Gallop_Jump",
+   "Idle": "Idle",
+   "2": "Idle_2",
+   "HeadLow": "Idle_2_HeadLow",
+   "Left": "Idle_HitReact_Left",
+   "Right": "Idle_HitReact_Right",
+   "ToIdle": "Jump_ToIdle",
+   "Walk": "Walk"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle",
+   "jump": "Jump",
+   "run": "Gallop",
+   "look": "2",
+   "play": "Attack",
+   "eat": "Eating"
+  },
+  "pose": "Walk",
+  "size": 5.6,
+  "bump": "/models3d/fox_bump.png",
+  "material": {
+   "roughness": 0.92,
+   "bump": 1.2
+  },
+  "strideRate": [
+   0.34,
+   0.44
+  ]
+ },
+ {
+  "key": "horse",
+  "label": "Kůň",
+  "motion": "walk",
+  "scene": "les",
+  "glb": "/models3d/horse.glb",
+  "texture": "/models3d/horse_texture.png",
+  "clips": {
+   "Headbutt": "Attack_Headbutt",
+   "Kick": "Attack_Kick",
+   "Death": "Death",
+   "Eating": "Eating",
+   "Gallop": "Gallop",
+   "Jump": "Gallop_Jump",
+   "Idle": "Idle",
+   "2": "Idle_2",
+   "Headlow": "Idle_Headlow",
+   "Left": "Idle_HitReact_Left",
+   "Right": "Idle_HitReact_Right",
+   "toIdle": "Jump_toIdle",
+   "Walk": "Walk"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle",
+   "jump": "Jump",
+   "run": "Gallop",
+   "look": "2",
+   "play": "Headbutt",
+   "eat": "Eating"
+  },
+  "pose": "Walk",
+  "size": 5.99,
+  "bump": "/models3d/horse_bump.png",
+  "material": {
+   "roughness": 0.62,
+   "bump": 0.8
+  },
+  "strideRate": [
+   0.34,
+   0.44
+  ]
+ },
+ {
+  "key": "shiba_inu",
+  "label": "Pejsek",
+  "motion": "walk",
+  "scene": "les",
+  "glb": "/models3d/shiba_inu.glb",
+  "texture": "/models3d/shiba_inu_texture.png",
+  "clips": {
+   "Attack": "Attack",
+   "Death": "Death",
+   "Eating": "Eating",
+   "Gallop": "Gallop",
+   "Jump": "Gallop_Jump",
+   "Idle": "Idle",
+   "2": "Idle_2",
+   "HeadLow": "Idle_2_HeadLow",
+   "Left": "Idle_HitReact_Left",
+   "Right": "Idle_HitReact_Right",
+   "ToIdle": "Jump_ToIdle",
+   "Walk": "Walk"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle",
+   "jump": "Jump",
+   "run": "Gallop",
+   "look": "2",
+   "play": "Attack",
+   "eat": "Eating"
+  },
+  "pose": "Walk",
+  "size": 4.16,
+  "bump": "/models3d/shiba_inu_bump.png",
+  "material": {
+   "roughness": 0.92,
+   "bump": 1.2
+  },
+  "strideRate": [
+   0.45,
+   0.58
+  ]
+ },
+ {
+  "key": "stag",
+  "label": "Jelen",
+  "motion": "walk",
+  "scene": "les",
+  "glb": "/models3d/stag.glb",
+  "texture": "/models3d/stag_texture.png",
+  "clips": {
+   "Headbutt": "Attack_Headbutt",
+   "Kick": "Attack_Kick",
+   "Death": "Death",
+   "Eating": "Eating",
+   "Gallop": "Gallop",
+   "Jump": "Gallop_Jump",
+   "Idle": "Idle",
+   "2": "Idle_2",
+   "Headlow": "Idle_Headlow",
+   "Left": "Idle_HitReact_Left",
+   "Right": "Idle_HitReact_Right",
+   "toIdle": "Jump_toIdle",
+   "Walk": "Walk"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle",
+   "jump": "Jump",
+   "run": "Gallop",
+   "look": "2",
+   "play": "Headbutt",
+   "eat": "Eating"
+  },
+  "pose": "Walk",
+  "size": 4.98,
+  "bump": "/models3d/stag_bump.png",
+  "material": {
+   "roughness": 0.9,
+   "bump": 1.1
+  },
+  "strideRate": [
+   0.35,
+   0.46
+  ]
+ },
+ {
+  "key": "wolf",
+  "label": "Vlk",
+  "motion": "walk",
+  "scene": "les",
+  "glb": "/models3d/wolf.glb",
+  "texture": "/models3d/wolf_texture.png",
+  "clips": {
+   "Attack": "Attack",
+   "Death": "Death",
+   "Eating": "Eating",
+   "Gallop": "Gallop",
+   "Jump": "Gallop_Jump",
+   "Idle": "Idle",
+   "2": "Idle_2",
+   "HeadLow": "Idle_2_HeadLow",
+   "Left": "Idle_HitReact_Left",
+   "Right": "Idle_HitReact_Right",
+   "ToIdle": "Jump_ToIdle",
+   "Walk": "Walk"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle",
+   "jump": "Jump",
+   "run": "Gallop",
+   "look": "2",
+   "play": "Attack",
+   "eat": "Eating"
+  },
+  "pose": "Walk",
+  "size": 5.28,
+  "bump": "/models3d/wolf_bump.png",
+  "material": {
+   "roughness": 0.92,
+   "bump": 1.2
+  },
+  "strideRate": [
+   0.35,
+   0.45
+  ]
+ },
+ {
+  "key": "zajic",
+  "label": "Zajíc",
+  "motion": "walk",
+  "scene": "les",
+  "glb": "/models3d/zajic.glb",
+  "texture": "/models3d/zajic_texture.png",
+  "clips": {
+   "Attack": "Attack",
+   "Death": "Death",
+   "Eating": "Eating",
+   "Gallop": "Gallop",
+   "Jump": "Gallop_Jump",
+   "Idle": "Idle",
+   "2": "Idle_2",
+   "HeadLow": "Idle_2_HeadLow",
+   "Left": "Idle_HitReact_Left",
+   "Right": "Idle_HitReact_Right",
+   "ToIdle": "Jump_ToIdle",
+   "Walk": "Walk"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle",
+   "jump": "Jump",
+   "run": "Gallop",
+   "look": "2",
+   "play": "Attack"
+  },
+  "pose": "Idle",
+  "size": 3.68,
+  "bump": "/models3d/zajic_bump.png",
+  "material": {
+   "roughness": 0.92,
+   "bump": 1.2
+  },
+  "activities": {
+   "run": {
+    "weight": 1.4
+   }
+  },
+  "strideRate": [
+   0.42,
+   0.54
+  ]
+ },
+ {
+  "key": "bird",
+  "label": "Ptáček",
+  "motion": "bird",
+  "scene": "les",
+  "glb": "/models3d/bird.glb",
+  "texture": "/models3d/bird_texture.png",
+  "clips": {
+   "Fly": "Fly",
+   "Perch": "Perch"
+  },
+  "clipFor": {
+   "move": "Fly",
+   "stand": "Perch"
+  },
+  "pose": "Perch",
+  "size": 1.34,
+  "bump": "/models3d/bird_bump.png",
+  "material": {
+   "roughness": 0.8,
+   "bump": 1.0
+  },
+  "extra": true
+ },
+ {
+  "key": "butterfly",
+  "label": "Motýlek",
+  "motion": "butterfly",
+  "scene": "les",
+  "glb": "/models3d/butterfly.glb",
+  "texture": "/models3d/butterfly_texture.png",
+  "clips": {
+   "Fly": "Fly",
+   "Rest": "Rest"
+  },
+  "clipFor": {
+   "move": "Fly",
+   "stand": "Rest"
+  },
+  "pose": "Fly",
+  "size": 0.13,
+  "material": {
+   "roughness": 0.6
+  },
+  "extra": true
+ },
+ {
+  "key": "pig",
+  "label": "Prasátko",
+  "motion": "walk",
+  "scene": "dvorek",
+  "glb": "/models3d/pig.glb",
+  "texture": "/models3d/pig_texture.png",
+  "clips": {
+   "Eating": "Eating",
+   "Idle": "Idle",
+   "LieDown": "LieDown",
+   "LookAround": "LookAround",
+   "Sheet": "Sheet",
+   "Sleep": "Sleep",
+   "Walk": "Walk"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle",
+   "look": "LookAround",
+   "lie": "LieDown",
+   "sleep": "Sleep",
+   "eat": "Eating"
+  },
+  "pose": "Sheet",
+  "size": 1.0,
+  "bump": "/models3d/pig_bump.png",
+  "material": {
+   "roughness": 0.62,
+   "bump": 0.5
+  },
+  "strideRate": [
+   0.26,
+   0.36
+  ]
+ },
+ {
+  "key": "ovecka",
+  "label": "Ovečka",
+  "motion": "walk",
+  "scene": "dvorek",
+  "glb": "/models3d/ovecka.glb",
+  "texture": "/models3d/ovecka_texture.png",
+  "clips": {
+   "Eating": "Eating",
+   "Idle": "Idle",
+   "LieDown": "LieDown",
+   "LookAround": "LookAround",
+   "Sheet": "Sheet",
+   "Sleep": "Sleep",
+   "Walk": "Walk"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle",
+   "look": "LookAround",
+   "lie": "LieDown",
+   "sleep": "Sleep",
+   "eat": "Eating"
+  },
+  "pose": "Sheet",
+  "size": 1.0,
+  "bump": "/models3d/ovecka_bump.png",
+  "material": {
+   "roughness": 0.96,
+   "bump": 1.3
+  },
+  "strideRate": [
+   0.3,
+   0.4
+  ]
+ },
+ {
+  "key": "hen",
+  "label": "Slepička",
+  "motion": "walk",
+  "scene": "dvorek",
+  "glb": "/models3d/hen.glb",
+  "texture": "/models3d/hen_texture.png",
+  "clips": {
+   "Eating": "Eating",
+   "Idle": "Idle",
+   "LieDown": "LieDown",
+   "LookAround": "LookAround",
+   "Sheet": "Sheet",
+   "Sleep": "Sleep",
+   "Walk": "Walk"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle",
+   "look": "LookAround",
+   "lie": "LieDown",
+   "sleep": "Sleep",
+   "eat": "Eating"
+  },
+  "pose": "Sheet",
+  "size": 1.0,
+  "bump": "/models3d/hen_bump.png",
+  "material": {
+   "roughness": 0.7,
+   "bump": 1.0
+  },
+  "strideRate": [
+   0.42,
+   0.6
+  ]
+ },
+ {
+  "key": "rabbit",
+  "label": "Králíček",
+  "motion": "walk",
+  "scene": "dvorek",
+  "glb": "/models3d/rabbit.glb",
+  "texture": "/models3d/rabbit_texture.png",
+  "clips": {
+   "Eating": "Eating",
+   "Idle": "Idle",
+   "LieDown": "LieDown",
+   "LookAround": "LookAround",
+   "Sheet": "Sheet",
+   "Sit": "Sit",
+   "Sleep": "Sleep",
+   "Walk": "Walk"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle",
+   "look": "LookAround",
+   "sit": "Sit",
+   "lie": "LieDown",
+   "sleep": "Sleep",
+   "eat": "Eating"
+  },
+  "pose": "Sheet",
+  "size": 1.0,
+  "bump": "/models3d/rabbit_bump.png",
+  "material": {
+   "roughness": 0.94,
+   "bump": 1.1
+  },
+  "strideRate": [
+   0.75,
+   1.05
+  ]
+ },
+ {
+  "key": "cow",
+  "label": "Kravička",
+  "motion": "walk",
+  "scene": "dvorek",
+  "glb": "/models3d/cow.glb",
+  "texture": "/models3d/cow_texture.png",
+  "clips": {
+   "Headbutt": "Attack_Headbutt",
+   "Kick": "Attack_Kick",
+   "Death": "Death",
+   "Eating": "Eating",
+   "Gallop": "Gallop",
+   "Jump": "Gallop_Jump",
+   "Idle": "Idle",
+   "2": "Idle_2",
+   "Headlow": "Idle_Headlow",
+   "Left": "Idle_HitReact_Left",
+   "Right": "Idle_HitReact_Right",
+   "toIdle": "Jump_toIdle",
+   "Walk": "Walk"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle",
+   "jump": "Jump",
+   "run": "Gallop",
+   "look": "2",
+   "play": "Headbutt",
+   "eat": "Eating"
+  },
+  "pose": "Walk",
+  "size": 8.05,
+  "bump": "/models3d/cow_bump.png",
+  "material": {
+   "roughness": 0.8,
+   "bump": 0.8
+  },
+  "strideRate": [
+   0.28,
+   0.38
+  ]
+ },
+ {
+  "key": "donkey",
+  "label": "Oslík",
+  "motion": "walk",
+  "scene": "dvorek",
+  "glb": "/models3d/donkey.glb",
+  "texture": "/models3d/donkey_texture.png",
+  "clips": {
+   "Headbutt": "Attack_Headbutt",
+   "Kick": "Attack_Kick",
+   "Death": "Death",
+   "Eating": "Eating",
+   "Gallop": "Gallop",
+   "Jump": "Gallop_Jump",
+   "Idle": "Idle",
+   "2": "Idle_2",
+   "Headlow": "Idle_Headlow",
+   "Left": "Idle_HitReact_Left",
+   "Right": "Idle_HitReact_Right",
+   "toIdle": "Jump_toIdle",
+   "Walk": "Walk"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle",
+   "jump": "Jump",
+   "run": "Gallop",
+   "look": "2",
+   "play": "Headbutt",
+   "eat": "Eating"
+  },
+  "pose": "Walk",
+  "size": 5.23,
+  "bump": "/models3d/donkey_bump.png",
+  "material": {
+   "roughness": 0.9,
+   "bump": 1.0
+  },
+  "strideRate": [
+   0.3,
+   0.45
+  ]
+ },
+ {
+  "key": "raketa",
+  "label": "Raketa",
+  "motion": "rocket",
+  "scene": "kosmodrom",
+  "glb": "/models3d/raketa.glb",
+  "texture": "/models3d/raketa_texture.png",
+  "clips": {
+   "Fly": "Fly",
+   "Idle": "Idle",
+   "Shake": "Shake",
+   "Sheet": "Sheet"
+  },
+  "clipFor": {
+   "move": "Fly",
+   "stand": "Idle",
+   "shake": "Shake"
+  },
+  "pose": "Sheet",
+  "size": 1.32,
+  "material": {
+   "roughness": 0.42
+  }
+ },
+ {
+  "key": "mesicni",
+  "label": "Měsíční raketa",
+  "motion": "rocket",
+  "scene": "kosmodrom",
+  "glb": "/models3d/mesicni.glb",
+  "texture": "/models3d/mesicni_texture.png",
+  "clips": {
+   "Fly": "Fly",
+   "Idle": "Idle",
+   "Shake": "Shake",
+   "Sheet": "Sheet"
+  },
+  "clipFor": {
+   "move": "Fly",
+   "stand": "Idle",
+   "shake": "Shake"
+  },
+  "pose": "Sheet",
+  "size": 1.16,
+  "material": {
+   "roughness": 0.45
+  }
+ },
+ {
+  "key": "raketoplan",
+  "label": "Raketoplán",
+  "motion": "rocket",
+  "scene": "kosmodrom",
+  "glb": "/models3d/raketoplan.glb",
+  "texture": "/models3d/raketoplan_texture.png",
+  "clips": {
+   "Fly": "Fly",
+   "Idle": "Idle",
+   "Shake": "Shake",
+   "Sheet": "Sheet"
+  },
+  "clipFor": {
+   "move": "Fly",
+   "stand": "Idle",
+   "shake": "Shake"
+  },
+  "pose": "Sheet",
+  "size": 1.25,
+  "material": {
+   "roughness": 0.45
+  }
+ },
+ {
+  "key": "trojita",
+  "label": "Trojitá raketa",
+  "motion": "rocket",
+  "scene": "kosmodrom",
+  "glb": "/models3d/trojita.glb",
+  "texture": "/models3d/trojita_texture.png",
+  "clips": {
+   "Fly": "Fly",
+   "Idle": "Idle",
+   "Shake": "Shake",
+   "Sheet": "Sheet"
+  },
+  "clipFor": {
+   "move": "Fly",
+   "stand": "Idle",
+   "shake": "Shake"
+  },
+  "pose": "Sheet",
+  "size": 1.39,
+  "material": {
+   "roughness": 0.42
+  }
+ },
+ {
+  "key": "sojuz",
+  "label": "Sojuz",
+  "motion": "rocket",
+  "scene": "kosmodrom",
+  "glb": "/models3d/sojuz.glb",
+  "texture": "/models3d/sojuz_texture.png",
+  "clips": {
+   "Fly": "Fly",
+   "Idle": "Idle",
+   "Shake": "Shake",
+   "Sheet": "Sheet"
+  },
+  "clipFor": {
+   "move": "Fly",
+   "stand": "Idle",
+   "shake": "Shake"
+  },
+  "pose": "Sheet",
+  "size": 1.14,
+  "material": {
+   "roughness": 0.5
+  }
+ },
+ {
+  "key": "hvezdna_lod",
+  "label": "Hvězdná loď",
+  "motion": "rocket",
+  "scene": "kosmodrom",
+  "glb": "/models3d/hvezdna_lod.glb",
+  "texture": "/models3d/hvezdna_lod_texture.png",
+  "clips": {
+   "Fly": "Fly",
+   "Idle": "Idle",
+   "Shake": "Shake",
+   "Sheet": "Sheet"
+  },
+  "clipFor": {
+   "move": "Fly",
+   "stand": "Idle",
+   "shake": "Shake"
+  },
+  "pose": "Sheet",
+  "size": 1.01,
+  "material": {
+   "roughness": 0.28
+  }
+ },
+ {
+  "key": "ladybug",
+  "label": "Beruška",
+  "motion": "butterfly",
+  "scene": "louka",
+  "glb": "/models3d/ladybug.glb",
+  "texture": "/models3d/ladybug_texture.png",
+  "clips": {
+   "Fly": "Fly",
+   "Rest": "Rest"
+  },
+  "clipFor": {
+   "move": "Fly",
+   "stand": "Rest"
+  },
+  "pose": "Rest",
+  "size": 0.55,
+  "material": {
+   "roughness": 0.16
+  }
+ },
+ {
+  "key": "bumblebee",
+  "label": "Čmelák",
+  "motion": "butterfly",
+  "scene": "louka",
+  "glb": "/models3d/bumblebee.glb",
+  "texture": "/models3d/bumblebee_texture.png",
+  "clips": {
+   "Fly": "Fly",
+   "Rest": "Rest"
+  },
+  "clipFor": {
+   "move": "Fly",
+   "stand": "Rest"
+  },
+  "pose": "Rest",
+  "size": 0.38,
+  "bump": "/models3d/bumblebee_bump.png",
+  "material": {
+   "roughness": 0.85,
+   "bump": 0.7
+  }
+ },
+ {
+  "key": "ant",
+  "label": "Mravenec",
+  "motion": "walk",
+  "scene": "louka",
+  "glb": "/models3d/ant.glb",
+  "texture": "/models3d/ant_texture.png",
+  "clips": {
+   "Idle": "Idle",
+   "Steps": "Steps",
+   "Walk": "Walk"
+  },
+  "clipFor": {
+   "move": "Steps",
+   "stand": "Idle"
+  },
+  "pose": "Walk",
+  "size": 1.0,
+  "bump": "/models3d/ant_bump.png",
+  "material": {
+   "roughness": 0.3,
+   "bump": 0.8
+  },
+  "strideRate": [
+   0.28,
+   0.42
+  ]
+ },
+ {
+  "key": "grasshopper",
+  "label": "Kobylka",
+  "motion": "walk",
+  "scene": "louka",
+  "glb": "/models3d/grasshopper.glb",
+  "texture": "/models3d/grasshopper_texture.png",
+  "clips": {
+   "Idle": "Idle",
+   "Steps": "Steps",
+   "Walk": "Walk"
+  },
+  "clipFor": {
+   "move": "Steps",
+   "stand": "Idle"
+  },
+  "pose": "Walk",
+  "size": 1.0,
+  "bump": "/models3d/grasshopper_bump.png",
+  "material": {
+   "roughness": 0.38,
+   "bump": 0.8
+  },
+  "strideRate": [
+   0.13,
+   0.19
+  ]
+ },
+ {
+  "key": "caterpillar",
+  "label": "Housenka",
+  "motion": "walk",
+  "scene": "louka",
+  "glb": "/models3d/caterpillar.glb",
+  "texture": "/models3d/caterpillar_texture.png",
+  "clips": {
+   "Idle": "Idle",
+   "Walk": "Walk"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle"
+  },
+  "pose": "Walk",
+  "size": 0.94,
+  "bump": "/models3d/caterpillar_bump.png",
+  "material": {
+   "roughness": 0.6,
+   "bump": 1.0
+  },
+  "strideRate": [
+   0.08,
+   0.12
+  ],
+  "stride": 0.13
+ },
+ {
+  "key": "snail",
+  "label": "Šnek",
+  "motion": "walk",
+  "scene": "louka",
+  "glb": "/models3d/snail.glb",
+  "texture": "/models3d/snail_texture.png",
+  "clips": {
+   "Idle": "Idle",
+   "Walk": "Walk"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle"
+  },
+  "pose": "Walk",
+  "size": 0.99,
+  "bump": "/models3d/snail_bump.png",
+  "material": {
+   "roughness": 0.22,
+   "bump": 1.0
+  },
+  "strideRate": [
+   0.07,
+   0.1
+  ],
+  "stride": 0.14
+ },
+ {
+  "key": "snake",
+  "label": "Had",
+  "motion": "walk",
+  "scene": "louka",
+  "glb": "/models3d/snake.glb",
+  "texture": "/models3d/snake_texture.png",
+  "clips": {
+   "Idle": "Idle",
+   "LieDown": "LieDown",
+   "LookAround": "LookAround",
+   "Sheet": "Sheet",
+   "Sleep": "Sleep",
+   "Walk": "Walk"
+  },
+  "clipFor": {
+   "move": "Walk",
+   "stand": "Idle",
+   "look": "LookAround",
+   "lie": "LieDown",
+   "sleep": "Sleep"
+  },
+  "pose": "Sheet",
+  "size": 7.84,
+  "bump": "/models3d/snake_bump.png",
+  "material": {
+   "roughness": 0.4,
+   "bump": 0.9
+  },
+  "strideRate": [
+   0.1,
+   0.16
+  ]
+ },
+ {
+  "key": "planeta",
+  "label": "Planeta",
+  "motion": "space",
+  "scene": "vesmir",
+  "glb": "/models3d/planeta.glb",
+  "texture": "/models3d/planeta_texture.png",
+  "clips": {
+   "Fly": "Fly",
+   "Sheet": "Sheet",
+   "Wave": "Wave"
+  },
+  "clipFor": {
+   "move": "Fly",
+   "wave": "Wave"
+  },
+  "pose": "Sheet",
+  "size": 2.64,
+  "material": {
+   "roughness": 0.55
+  }
+ },
+ {
+  "key": "satelit",
+  "label": "Družice",
+  "motion": "space",
+  "scene": "vesmir",
+  "glb": "/models3d/satelit.glb",
+  "texture": "/models3d/satelit_texture.png",
+  "clips": {
+   "Fly": "Fly",
+   "Sheet": "Sheet",
+   "Wave": "Wave"
+  },
+  "clipFor": {
+   "move": "Fly",
+   "wave": "Wave"
+  },
+  "pose": "Sheet",
+  "size": 2.73,
+  "material": {
+   "roughness": 0.35
+  }
+ },
+ {
+  "key": "kometa",
+  "label": "Kometa",
+  "motion": "space",
+  "scene": "vesmir",
+  "glb": "/models3d/kometa.glb",
+  "texture": "/models3d/kometa_texture.png",
+  "clips": {
+   "Fly": "Fly",
+   "Sheet": "Sheet",
+   "Wave": "Wave"
+  },
+  "clipFor": {
+   "move": "Fly",
+   "wave": "Wave"
+  },
+  "pose": "Sheet",
+  "size": 2.79,
+  "material": {
+   "roughness": 0.6
+  }
+ },
+ {
+  "key": "ufo",
+  "label": "Létající talíř",
+  "motion": "space",
+  "scene": "vesmir",
+  "glb": "/models3d/ufo.glb",
+  "texture": "/models3d/ufo_texture.png",
+  "clips": {
+   "Fly": "Fly",
+   "Sheet": "Sheet",
+   "Wave": "Wave"
+  },
+  "clipFor": {
+   "move": "Fly",
+   "wave": "Wave"
+  },
+  "pose": "Sheet",
+  "size": 2.19,
+  "material": {
+   "roughness": 0.3
+  }
+ },
+ {
+  "key": "mimozemstan",
+  "label": "Mimozemšťan",
+  "motion": "space",
+  "scene": "vesmir",
+  "glb": "/models3d/mimozemstan.glb",
+  "texture": "/models3d/mimozemstan_texture.png",
+  "clips": {
+   "Fly": "Fly",
+   "Sheet": "Sheet",
+   "Wave": "Wave"
+  },
+  "clipFor": {
+   "move": "Fly",
+   "wave": "Wave"
+  },
+  "pose": "Sheet",
+  "size": 2.12,
+  "material": {
+   "roughness": 0.6
+  }
+ },
+ {
+  "key": "kosmonaut",
+  "label": "Kosmonaut",
+  "motion": "space",
+  "scene": "vesmir",
+  "glb": "/models3d/kosmonaut.glb",
+  "texture": "/models3d/kosmonaut_texture.png",
+  "clips": {
+   "Fly": "Fly",
+   "Sheet": "Sheet",
+   "Wave": "Wave"
+  },
+  "clipFor": {
+   "move": "Fly",
+   "wave": "Wave"
+  },
+  "pose": "Sheet",
+  "size": 2.03,
+  "material": {
+   "roughness": 0.5
+  }
+ },
+ {
+  "key": "hvezda",
+  "label": "Hvězdička",
+  "motion": "space",
+  "scene": "vesmir",
+  "glb": "/models3d/hvezda.glb",
+  "texture": "/models3d/hvezda_texture.png",
+  "clips": {
+   "Fly": "Fly",
+   "Sheet": "Sheet",
+   "Wave": "Wave"
+  },
+  "clipFor": {
+   "move": "Fly",
+   "wave": "Wave"
+  },
+  "pose": "Sheet",
+  "size": 1.93,
+  "material": {
+   "roughness": 0.5
+  }
+ }
+]

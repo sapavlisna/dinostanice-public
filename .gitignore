@@ -1,0 +1,16 @@
+__pycache__/
+.pytest_cache/
+out/
+tmp/
+data/catch/
+data/state.json
+data/config/
+.env
+CLAUDE.local.md
+NUL
+data/trash/
+dist/
+build/
+*.zip
+# zdrojové modely pro import — výsledek je v data/models_src/
+scenes/*/modely/

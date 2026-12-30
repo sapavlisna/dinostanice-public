@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12161c">
+<title>Předlohy k vybarvení</title>
+<link rel="stylesheet" href="/web/common.css">
+<style>
+  body { max-width: 960px; }
+  h1 { font-size: 25px; margin: 4px 0 2px; }
+  .lead { color: var(--muted); margin: 0 0 6px; font-size: 15px; }
+  .top-links { margin: 0 0 8px; font-size: 14px; }
+  .top-links a { color: var(--muted); text-decoration: none; }
+
+  details { border: 1px solid var(--line); border-radius: 14px; margin-top: 12px; padding: 0 16px; }
+  summary { padding: 14px 0; font-size: 19px; font-weight: 700; cursor: pointer; }
+  summary small { color: var(--muted); font-size: 14px; font-weight: 400; margin-left: 6px; }
+  details > .btn { margin-bottom: 14px; }
+  details > .grid { margin-bottom: 16px; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .tcard { background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+           overflow: hidden; display: flex; flex-direction: column; }
+  .thumb { display: block; background: #fff; aspect-ratio: 297 / 210; }
+  .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .tbody { padding: 12px 14px 14px; }
+  .name { font-weight: 700; font-size: 17px; }
+  .motion { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .actions { display: flex; gap: 8px; margin-top: 12px; }
+  .actions .btn { flex: 1; font-size: 14px; padding: 9px 8px; font-weight: 600; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<h1>Předlohy k vybarvení</h1>
+<p class="lead">Každá krajina pouští jen svoje zvířata. Tiskni na 100 % (ne „přizpůsobit stránce“), list A4 na šířku.</p>
+<p class="top-links"><a href="/">← Televize</a> · <a href="/dino3d">Všechny 3D modely</a></p>
+
+<div id="list"></div>
+<div id="printPages"></div>
+
+<script src="/web/common.js"></script>
+<script>
+"use strict";
+const params = new URLSearchParams(location.search);
+const ONLY = params.get("scene") || "";
+
+const MOTION = { walk: "🚶 chodí po souši", fly: "🕊️ létá", swim: "🐟 plave", sail: "⛵ pluje" };
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text) n.textContent = text;
+  return n;
+}
+
+function card(t) {
+  const c = el("div", "tcard");
+  const thumb = el("a", "thumb");
+  thumb.href = t.template;
+  thumb.target = "_blank";
+  thumb.setAttribute("aria-label", "Otevřít předlohu: " + t.label);
+  const img = el("img");
+  img.src = t.template;
+  img.alt = t.label;
+  img.loading = "lazy";
+  thumb.append(img);
+  const body = el("div", "tbody");
+  body.append(el("div", "name", t.label), el("div", "motion", MOTION[t.motion] || ""));
+  const actions = el("div", "actions");
+  const print = el("button", "btn", "🖨 Vytisknout");
+  print.type = "button";
+  print.addEventListener("click", () => printSheets([t.template]));
+  const model = el("a", "btn", "3D model");
+  model.href = "/dino3d#" + t.key + "?mode=walk";
+  actions.append(print, model);
+  body.append(actions);
+  c.append(thumb, body);
+  return c;
+}
+
+(async () => {
+  const scenes = await loadScenes();
+  const r = await api("/api/templates" + (ONLY ? "?scene=" + encodeURIComponent(ONLY) : ""));
+  const list = r.ok ? r.data : [];
+  const box = $("list");
+  for (const sc of scenes) {
+    if (ONLY && sc.key !== ONLY) continue;
+    const items = list.filter((t) => t.scene === sc.catalogue);
+    if (!items.length) continue;
+    const group = el("details");
+    group.open = !!ONLY;
+    const head = el("summary", null, sc.label);
+    head.append(el("small", null, "obrázků: " + items.length));
+    const all = el("button", "btn", "🖨 Vytisknout všechny (" + items.length + ")");
+    all.type = "button";
+    all.addEventListener("click", () => printSheets(items.map((t) => t.template)));
+    const grid = el("div", "grid");
+    items.forEach((t) => grid.append(card(t)));
+    group.append(head, all, grid);
+    box.append(group);
+  }
+})();
+</script>
+</body>
+</html>

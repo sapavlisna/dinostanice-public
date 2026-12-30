@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Editor pohybů</title>
+<style>
+:root { --bg:#12161c; --card:#1b212a; --well:#10151b; --line:#2c3542; --text:#e8eef6;
+        --muted:#9aa7b8; --accent:#ffb347; --ink:#1a1206; --bad:#ff8f7a; }
+* { box-sizing:border-box; }
+html,body { margin:0; height:100%; background:var(--bg); color:var(--text);
+            font:15px/1.4 "Segoe UI",system-ui,sans-serif; overflow:hidden; }
+body { display:grid; grid-template:minmax(0,1fr) auto / minmax(0,1fr) 300px; }
+#stage { position:relative; min-width:0; min-height:0; }
+canvas { width:100%; height:100%; display:block; touch-action:none; }
+#views { position:absolute; top:12px; left:12px; display:flex; gap:6px; }
+#hint { position:absolute; left:14px; bottom:10px; color:var(--muted); font-size:13px; pointer-events:none; }
+#warn { position:absolute; right:14px; bottom:10px; color:var(--bad); font-size:14px; }
+aside { background:var(--card); border-left:1px solid var(--line); padding:14px 16px; overflow:auto; grid-area:1/2/3/3; }
+footer { grid-area:2/1; min-height:252px; background:var(--card); border-top:1px solid var(--line); padding:10px 16px 14px; min-width:0; }
+h1 { font-size:18px; margin:0 0 12px; }
+h2 { font-size:14px; margin:20px 0 8px; }
+label { display:block; color:var(--muted); font-size:13px; margin:8px 0 3px; }
+label.in { display:flex; gap:8px; align-items:center; color:var(--text); }
+select,input[type=text],input[type=number] { width:100%; background:var(--well); color:var(--text);
+  border:1px solid var(--line); border-radius:7px; padding:7px 9px; font:inherit; }
+button { font:inherit; font-size:14px; color:var(--text); background:#273140; border:1px solid var(--line);
+  border-radius:7px; padding:6px 11px; cursor:pointer; }
+button:hover { background:#314052; } button:disabled { opacity:.4; cursor:default; }
+button.main { background:var(--accent); color:var(--ink); border-color:var(--accent); font-weight:600; }
+button:focus-visible,select:focus-visible,input:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+.row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.slide { display:grid; grid-template-columns:78px 1fr 40px; gap:8px; align-items:center; font-size:13px; margin:5px 0; }
+.slide input { width:100%; accent-color:var(--accent); } .slide output { text-align:right; }
+#poses { display:flex; gap:10px; margin-top:10px; overflow-x:auto; padding-bottom:4px; }
+.pose { flex:0 0 auto; width:176px; background:var(--well); border:2px solid var(--line); border-radius:9px; padding:7px; cursor:pointer; }
+.pose.on { border-color:var(--accent); }
+.pose img { width:100%; height:78px; object-fit:cover; display:block; border-radius:5px; background:#1a2028; }
+.pose b { display:flex; justify-content:space-between; margin:5px 0 3px; font-size:14px; }
+.pose b button { padding:0 7px; }
+.pose .t { display:grid; grid-template-columns:1fr 58px; gap:3px 6px; font-size:12px; color:var(--muted); align-items:center; }
+.pose .t input { padding:2px 5px; font-size:13px; }
+.fixed { width:92px; cursor:default; color:var(--muted); font-size:13px; display:grid; place-content:center; text-align:center; }
+#time { flex:1; min-width:160px; accent-color:var(--accent); }
+#mode { width:auto; }
+#cliptime { width:100%; margin:8px 0; accent-color:var(--accent); }
+#savebox { position:sticky; bottom:-14px; margin:14px -16px -14px; padding:2px 16px 12px; background:var(--card); border-top:1px solid var(--line); }
+#savebox h2 { margin-top:10px; }
+#msg { font-size:13px; margin-top:8px; color:var(--muted); min-height:36px; }
+#msg.bad { color:var(--bad); }
+</style>
+<script type="importmap">{ "imports": { "three": "/web/vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="view"></canvas>
+  <div id="views">
+    <button data-view="side">Z boku</button><button data-view="front">Zepředu</button>
+    <button data-view="top">Shora</button><button data-view="angle">Šikmo</button>
+  </div>
+  <div id="hint"></div>
+  <div id="warn" role="status"></div>
+</div>
+<aside>
+  <h1>Editor pohybů</h1>
+  <label for="creature">Tvor</label><select id="creature"></select>
+  <label for="open">Otevřít uložený pohyb</label>
+  <div class="row" style="flex-wrap:nowrap"><select id="open"></select><button id="new">Nový</button></div>
+  <h2 id="selName">Nic nevybráno</h2>
+  <div id="sliders"></div>
+  <div class="row" style="margin-top:8px">
+    <button id="zero">Srovnat díl</button><button id="undo">Zpět</button><button id="redo">Znovu</button>
+  </div>
+  <h2>Celá póza</h2>
+  <div class="row"><button id="mirror">Zrcadlit L/P</button><button id="rest">Do klidu</button><button id="settle">Posadit na zem</button></div>
+  <label for="clip">Vzít pózu z klipu</label><select id="clip"></select>
+  <input type="range" id="cliptime" min="0" max="1" step="0.01" value="0" aria-label="Místo v klipu">
+  <button id="take">Použít tuhle pózu</button>
+  <label class="in"><input type="checkbox" id="detail"> Každá kost zvlášť</label>
+  <label class="in"><input type="checkbox" id="clamp" checked> Hlídat rozsah kloubů</label>
+  <div id="savebox">
+  <h2>Uložit</h2>
+  <label for="name">Jméno klipu (bez háčků)</label><input type="text" id="name" value="Pohyb" maxlength="31">
+  <label for="role">Kdy ho hrát na televizi</label><select id="role"></select>
+  <div class="row" style="margin-top:8px"><button id="save" class="main">Uložit pohyb</button></div>
+  <div id="msg" role="status"></div>
+  </div>
+</aside>
+<footer>
+  <div class="row">
+    <button id="play" class="main">Přehrát</button>
+    <input type="range" id="time" min="0" max="1" step="0.001" value="0" aria-label="Čas">
+    <span id="clock">0,0 s</span>
+    <label for="mode" style="margin:0">Po poslední póze</label>
+    <select id="mode">
+      <option value="zpet">vrátit do klidu</option>
+      <option value="drz">zůstat v ní</option>
+      <option value="smycka">opakovat dokola</option>
+    </select>
+  </div>
+  <div id="poses"></div>
+</footer>
+<script type="module" src="editor.js"></script>
+</body>
+</html>

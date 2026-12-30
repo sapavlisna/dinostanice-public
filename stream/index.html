@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DinoStanice – stream</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0a1418; overflow: hidden; }
+  video { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; object-fit: fill; }
+  #msg { position: fixed; left: 0; right: 0; top: 45%; text-align: center; color: #dfe9f0;
+         font: 500 28px "Segoe UI", system-ui, sans-serif; }
+  #qr { position: fixed; right: 3vw; bottom: 8vh; display: none; padding: 18px; border-radius: 16px; background: #fff; }
+  #qr img { display: block; width: 26vh; height: 26vh; }
+</style>
+</head>
+<body>
+<video id="v" muted autoplay playsinline></video>
+<div id="qr"><img id="qrimg" alt=""></div>
+<div id="msg">Připojuju obraz…</div>
+<script>
+/* Zamerne ES5: bezi v prohlizeci televize (Chromium 79). HLS prehrava televize sama. */
+(function () {
+  var v = document.getElementById('v'), msg = document.getElementById('msg');
+  var BASE = location.pathname.replace(/\/+$/, '');    // doma /stream, zvenku /stream/<tajny odkaz>
+  var last = -1, stuck = 0, t0 = Date.now(), drops = 0;
+  function log(kind, data) {
+    try {
+      var x = new XMLHttpRequest();
+      x.open('POST', '/api/clientlog', true);
+      x.setRequestHeader('Content-Type', 'text/plain');
+      x.send('stream ' + kind + ' t=' + Math.round((Date.now() - t0) / 1000) + 's ' + JSON.stringify(data));
+    } catch (e) {}
+  }
+  function open() {
+    last = -1; stuck = 0;
+    v.src = BASE + '/live/live.m3u8?' + Date.now();
+    v.load();
+    var p = v.play();
+    if (p && p['catch']) p['catch'](function (e) { log('play', String(e)); });
+  }
+  v.muted = true;
+  v.addEventListener('playing', function () { msg.style.display = 'none'; log('hraje', v.videoWidth + 'x' + v.videoHeight); });
+  v.addEventListener('error', function () { log('chyba', v.error ? v.error.code + ' ' + (v.error.message || '') : '?'); });
+  // OK na ovladaci (nebo klepnuti) ukaze QR kod pro mobil, dalsi ho schova
+  function qr() {
+    var box = document.getElementById('qr');
+    if (box.style.display === 'block') { box.style.display = 'none'; return; }
+    var x = new XMLHttpRequest();
+    x.open('GET', BASE + '/stanice', true);
+    x.onload = function () {
+      if (x.status !== 200) return;
+      document.getElementById('qrimg').src = BASE + '/qr?s=' + encodeURIComponent(x.responseText);
+      box.style.display = 'block';
+    };
+    x.send();
+  }
+  document.addEventListener('click', qr);
+  document.addEventListener('keydown', function (e) { if (e.keyCode === 13) qr(); });
+  setInterval(function () {
+    if (v.currentTime !== last && !v.paused) { last = v.currentTime; stuck = 0; return; }
+    if (++stuck < 5) return;
+    drops++; msg.style.display = ''; open();
+  }, 2000);
+  setInterval(function () {
+    var q = v.getVideoPlaybackQuality ? v.getVideoPlaybackQuality() : {};
+    log('stav', { cas: Math.round(v.currentTime), snimku: q.totalVideoFrames, zahozeno: q.droppedVideoFrames, znovu: drops });
+  }, 30000);
+  // stream vynuceny ve sprave: po vypnuti volby (nebo zruseni stanice) zpatky na scenu
+  if (location.search === '?vynuceno') setInterval(function () {
+    var x = new XMLHttpRequest(), tv = BASE.replace('/stream/', '/tv/');
+    x.open('GET', '/api' + tv, true);
+    x.onload = function () {
+      var on = x.status !== 404;
+      if (x.status === 200) try { on = JSON.parse(x.responseText).stream !== false; } catch (e) {}
+      if (!on) location.replace(tv);
+    };
+    x.send();
+  }, 5000);
+  log('start', { hls: v.canPlayType('application/vnd.apple.mpegurl'), ua: navigator.userAgent });
+  open();
+})();
+</script>
+</body>
+</html>

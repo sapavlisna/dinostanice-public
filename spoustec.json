@@ -1,0 +1,37 @@
+{
+  "name": "DinoStanice",
+  "description": "Vybarvi dinosaura, obživne na TV",
+  "servers": [
+    {
+      "id": "dinostanice",
+      "name": "Dino stanice",
+      "description": "Docker; správa + 3D scéna",
+      "command": [
+        "docker",
+        "compose",
+        "up"
+      ],
+      "stop": [
+        "docker",
+        "compose",
+        "stop"
+      ],
+      "port": 8100
+    },
+    {
+      "id": "editor",
+      "name": "Editor pohybů",
+      "description": "pózy a pohyby tvorů, ukládá do data/motions",
+      "command": ["python", "-X", "utf8", "tools/editor/server.py"],
+      "port": 8177
+    }
+  ],
+  "tasks": [
+    {
+      "id": "pohyby",
+      "name": "Pohyby na televizi",
+      "description": "export tvorů s novými pohyby a přestavba kontejneru",
+      "command": ["python", "-X", "utf8", "tools/editor/nasad.py"]
+    }
+  ]
+}

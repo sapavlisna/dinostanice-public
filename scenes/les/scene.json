@@ -1,0 +1,337 @@
+{
+  "label": "Les",
+  "subtitle": "Lesní mýtina plná zvířátek — od zajíce po koně.",
+  "short": "lesní zvířata",
+  "order": 4,
+  "nouns": ["zvíře", "zvířata", "zvířat"],
+  "accusative": "zvířátko",
+  "invite": {"title": "Přidej své zvířátko", "sub": "Naskenuj kód a vyfoť vybarvený obrázek"},
+  "feedHint": "zvířátka na televizi se k němu seběhnou",
+  "feedBusy": "Zvířátka ještě žvýkají — počkej chvilku, než pošleš další překvapení! 🦌",
+  "creatures": [
+    {
+      "key": "deer",
+      "clip_for": {"run": "Gallop", "look": "2", "eat": "Eating", "play": "Headbutt", "lie": null},
+      "label": "Srnka",
+      "glb": "deer.glb",
+      "motion": "walk",
+      "stride_rate": [0.42, 0.55],
+      "refine": {"smooth": 2, "eyes": {"iris": [0.05, 0.02, 0.008], "size": 1.35, "at": [217, 44.8]}},
+      "material": {"roughness": 0.88, "bump": 1.1},
+      "paint": {
+        "base": [178, 112, 62],
+        "belly": [240, 222, 190],
+        "belly_at": 0.5,
+        "legs": [138, 88, 52],
+        "legs_at": 0.72,
+        "muzzle": [214, 190, 150],
+        "muzzle_len": 0.09,
+        "marks": [
+          {
+            "type": "spots",
+            "color": [252, 242, 222],
+            "n": 38,
+            "r": [1.6, 2.8],
+            "region": [0.2, 0.75, 0.3, 0.52]
+          }
+        ],
+        "relief": [
+          {"type": "fur", "angle": -20, "depth": 0.42, "length_mm": 0.6, "region": [0.12, 0.72, 0, 0.6], "feather": 0.08},
+          {"type": "fur", "angle": -50, "depth": 0.378, "length_mm": 0.6, "region": [0.72, 0.84, 0, 0.62], "feather": 0.08},
+          {"type": "fur", "angle": -12, "depth": 0.25, "length_mm": 0.45, "region": [0.84, 1, 0, 0.5], "feather": 0.05},
+          {"type": "fur", "angle": -45, "depth": 0.42, "length_mm": 0.72, "region": [0, 0.12, 0, 1], "feather": 0.05},
+          {"type": "fur", "angle": -82, "depth": 0.252, "length_mm": 0.44999999999999996, "region": [0.12, 1, 0.6, 1], "feather": 0.08}
+        ]
+      }
+    },
+    {
+      "key": "fox",
+      "clip_for": {"run": "Gallop", "look": "2", "eat": "Eating", "play": "Attack", "lie": null},
+      "label": "Liška",
+      "glb": "fox.glb",
+      "motion": "walk",
+      "stride_rate": [0.34, 0.44],
+      "refine": {"smooth": 2, "eyes": {"iris": [0.5, 0.22, 0.04], "size": 1.3, "at": [245, 74.6]}},
+      "material": {"roughness": 0.92, "bump": 1.2},
+      "paint": {
+        "base": [226, 112, 36],
+        "belly": [250, 240, 226],
+        "belly_at": 0.52,
+        "legs": [52, 36, 30],
+        "legs_at": 0.74,
+        "muzzle": [250, 240, 226],
+        "muzzle_len": 0.1,
+        "tail_tip": [255, 252, 246],
+        "tail_len": 0.12,
+        "relief": [
+          {"type": "fur", "angle": -20, "depth": 0.62, "length_mm": 0.95, "region": [0.12, 0.72, 0, 0.6], "feather": 0.08},
+          {"type": "fur", "angle": -50, "depth": 0.558, "length_mm": 0.95, "region": [0.72, 0.84, 0, 0.62], "feather": 0.08},
+          {"type": "fur", "angle": -12, "depth": 0.25, "length_mm": 0.45, "region": [0.84, 1, 0, 0.5], "feather": 0.05},
+          {"type": "fur", "angle": -45, "depth": 0.7, "length_mm": 1.14, "region": [0, 0.12, 0, 1], "feather": 0.05},
+          {"type": "fur", "angle": -82, "depth": 0.372, "length_mm": 0.7124999999999999, "region": [0.12, 1, 0.6, 1], "feather": 0.08}
+        ]
+      }
+    },
+    {
+      "key": "horse",
+      "clip_for": {"run": "Gallop", "look": "2", "eat": "Eating", "play": "Headbutt", "lie": null},
+      "label": "Kůň",
+      "glb": "horse.glb",
+      "motion": "walk",
+      "stride_rate": [0.34, 0.44],
+      "refine": {"smooth": 2, "eyes": {"iris": [0.05, 0.022, 0.01], "size": 1.15, "at": [231.2, 52.6]}},
+      "material": {"roughness": 0.62, "bump": 0.8},
+      "paint": {
+        "base": [142, 84, 50],
+        "belly": [124, 74, 44],
+        "belly_at": 0.5,
+        "legs": [44, 32, 28],
+        "legs_at": 0.68,
+        "muzzle": [96, 60, 40],
+        "muzzle_len": 0.07,
+        "back": [112, 66, 40],
+        "back_to": 0.3,
+        "marks": [
+          {
+            "type": "patches",
+            "color": [90, 56, 38],
+            "size_mm": 25,
+            "threshold": 0.9,
+            "alpha": 0.5
+          }
+        ],
+        "relief": [
+          {"type": "fur", "angle": -20, "depth": 0.26, "length_mm": 0.5, "region": [0.12, 0.72, 0, 0.6], "feather": 0.08},
+          {"type": "fur", "angle": -50, "depth": 0.234, "length_mm": 0.5, "region": [0.72, 0.84, 0, 0.62], "feather": 0.08},
+          {"type": "fur", "angle": -12, "depth": 0.15, "length_mm": 0.45, "region": [0.84, 1, 0, 0.5], "feather": 0.05},
+          {"type": "fur", "angle": -45, "depth": 0.26, "length_mm": 0.6, "region": [0, 0.12, 0, 1], "feather": 0.05},
+          {"type": "fur", "angle": -82, "depth": 0.156, "length_mm": 0.375, "region": [0.12, 1, 0.6, 1], "feather": 0.08}
+        ]
+      }
+    },
+    {
+      "key": "shiba_inu",
+      "clip_for": {"run": "Gallop", "look": "2", "eat": "Eating", "play": "Attack", "lie": null},
+      "label": "Pejsek",
+      "glb": "shiba_inu.glb",
+      "motion": "walk",
+      "stride_rate": [0.45, 0.58],
+      "refine": {"smooth": 2, "eyes": {"iris": [0.1, 0.04, 0.015], "size": 1.15, "at": [234.6, 49.9]}},
+      "material": {"roughness": 0.92, "bump": 1.2},
+      "paint": {
+        "base": [224, 152, 72],
+        "back": [190, 112, 52],
+        "back_to": 0.35,
+        "belly": [250, 236, 210],
+        "belly_at": 0.52,
+        "legs": [248, 232, 204],
+        "legs_at": 0.74,
+        "muzzle": [250, 236, 210],
+        "muzzle_len": 0.12,
+        "tail_tip": [250, 236, 210],
+        "tail_len": 0.1,
+        "relief": [
+          {"type": "fur", "angle": -20, "depth": 0.6, "length_mm": 0.8, "region": [0.12, 0.72, 0, 0.6], "feather": 0.08},
+          {"type": "fur", "angle": -50, "depth": 0.54, "length_mm": 0.8, "region": [0.72, 0.84, 0, 0.62], "feather": 0.08},
+          {"type": "fur", "angle": -12, "depth": 0.35, "length_mm": 0.45, "region": [0.84, 1, 0, 0.5], "feather": 0.05},
+          {"type": "fur", "angle": -45, "depth": 0.6, "length_mm": 0.96, "region": [0, 0.12, 0, 1], "feather": 0.05},
+          {"type": "fur", "angle": -82, "depth": 0.36, "length_mm": 0.6000000000000001, "region": [0.12, 1, 0.6, 1], "feather": 0.08}
+        ]
+      }
+    },
+    {
+      "key": "stag",
+      "clip_for": {"run": "Gallop", "look": "2", "eat": "Eating", "play": "Headbutt", "lie": null},
+      "label": "Jelen",
+      "glb": "stag.glb",
+      "motion": "walk",
+      "stride_rate": [0.35, 0.46],
+      "refine": {"smooth": 2, "eyes": {"iris": [0.05, 0.02, 0.008], "size": 1.0}},
+      "material": {"roughness": 0.9, "bump": 1.1},
+      "eye_bias": {"forward": 0.8, "down": 0.75},
+      "paint": {
+        "base": [112, 74, 46],
+        "back": [82, 54, 36],
+        "back_to": 0.4,
+        "belly": [192, 162, 126],
+        "belly_at": 0.52,
+        "legs": [78, 52, 34],
+        "legs_at": 0.72,
+        "muzzle": [150, 122, 92],
+        "muzzle_len": 0.08,
+        "antler": [226, 206, 166],
+        "antler_from": 0.6,
+        "relief": [
+          {"type": "fur", "angle": -20, "depth": 0.5, "length_mm": 0.8, "region": [0.12, 0.72, 0.28, 0.6], "feather": 0.04},
+          {"type": "fur", "angle": -50, "depth": 0.45, "length_mm": 0.8, "region": [0.72, 0.84, 0.28, 0.62], "feather": 0.04},
+          {"type": "fur", "angle": -12, "depth": 0.25, "length_mm": 0.45, "region": [0.84, 1, 0.28, 0.5], "feather": 0.05},
+          {"type": "fur", "angle": -45, "depth": 0.5, "length_mm": 0.96, "region": [0, 0.12, 0.28, 1], "feather": 0.05},
+          {"type": "fur", "angle": -82, "depth": 0.3, "length_mm": 0.6000000000000001, "region": [0.12, 1, 0.6, 1], "feather": 0.04}
+        ]
+      }
+    },
+    {
+      "key": "wolf",
+      "clip_for": {"run": "Gallop", "look": "2", "eat": "Eating", "play": "Attack", "lie": null},
+      "label": "Vlk",
+      "glb": "wolf.glb",
+      "motion": "walk",
+      "stride_rate": [0.35, 0.45],
+      "refine": {"smooth": 2, "eyes": {"iris": [0.45, 0.2, 0.04], "size": 1.2, "bulge": 0.42}},
+      "material": {"roughness": 0.92, "bump": 1.2},
+      "paint": {
+        "base": [138, 138, 144],
+        "back": [84, 84, 92],
+        "back_to": 0.4,
+        "belly": [218, 214, 206],
+        "belly_at": 0.52,
+        "legs": [112, 106, 100],
+        "legs_at": 0.72,
+        "muzzle": [208, 202, 194],
+        "muzzle_len": 0.1,
+        "tail_tip": [48, 48, 54],
+        "tail_len": 0.12,
+        "relief": [
+          {"type": "fur", "angle": -22, "depth": 0.62, "length_mm": 0.9, "region": [0.12, 0.86, 0, 0.55], "feather": 0.1},
+          {"type": "fur", "angle": -10, "depth": 0.3, "length_mm": 0.5, "region": [0.86, 1, 0, 0.55], "feather": 0.05},
+          {"type": "fur", "angle": -35, "depth": 0.55, "length_mm": 1.2, "region": [0, 0.12, 0, 1], "feather": 0.05},
+          {"type": "fur", "angle": -80, "depth": 0.32, "length_mm": 0.7, "region": [0.12, 1, 0.55, 1], "feather": 0.1}
+        ]
+      }
+    },
+    {
+      "key": "zajic",
+      "clip_for": {"run": "Gallop", "look": "2", "eat": null, "play": "Attack", "lie": null},
+      "label": "Zajíc",
+      "glb": "zajic.glb",
+      "motion": "walk",
+      "stride_rate": [0.42, 0.54],
+      "refine": {"smooth": 1, "keep": 0.25, "eyes": {"iris": [0.24, 0.1, 0.025], "size": 1.75, "at": [214.5, 93.5]}},
+      "material": {"roughness": 0.92, "bump": 1.2},
+      "poses": ["Idle"],
+      "activities": {
+        "run": {"weight": 1.4}
+      },
+      "paint": {
+        "base": [178, 138, 94],
+        "marks": [
+          {"type": "path", "color": [122, 92, 64], "fill": true, "soft_mm": 7, "points": [[76.0, 96.0], [95.0, 86.0], [130.0, 92.0], [153.0, 99.0], [185.0, 90.0], [184.0, 96.0], [153.0, 106.0], [130.0, 101.0], [96.0, 97.0], [80.0, 103.0]]},
+          {"type": "path", "color": [206, 166, 116], "fill": true, "soft_mm": 4, "points": [[186.0, 95.0], [196.0, 100.0], [197.0, 113.0], [184.0, 122.0], [176.0, 136.0], [164.0, 140.0], [163.0, 125.0], [172.0, 115.0]]},
+          {"type": "path", "color": [206, 166, 116], "fill": true, "soft_mm": 4, "points": [[92.0, 112.0], [110.0, 109.0], [122.0, 119.0], [124.0, 136.0], [112.0, 150.0], [92.0, 152.0], [84.0, 140.0], [86.0, 122.0]]},
+          {"type": "path", "color": [246, 238, 224], "fill": true, "soft_mm": 3.5, "points": [[120.0, 140.0], [132.0, 134.0], [150.0, 140.0], [164.0, 141.0], [164.0, 152.0], [140.0, 152.0], [120.0, 150.0]]},
+          {"type": "path", "color": [246, 238, 224], "fill": true, "soft_mm": 2.5, "points": [[112.0, 158.0], [124.0, 140.0], [118.0, 136.0], [106.0, 146.0], [92.0, 150.0], [92.0, 158.0]]},
+          {"type": "path", "color": [246, 238, 224], "fill": true, "soft_mm": 1.6, "points": [[203.0, 121.0], [203.0, 115.5], [212.0, 111.0], [221.0, 108.5], [230.0, 109.0], [238.0, 105.0], [238.0, 120.0]]},
+          {"type": "path", "color": [232, 214, 188], "fill": true, "soft_mm": 2, "points": [[223.0, 97.0], [229.0, 97.0], [233.0, 103.0], [232.0, 108.0], [224.0, 107.0], [220.0, 103.0]]},
+          {"type": "path", "color": [240, 226, 204], "fill": true, "soft_mm": 1.2, "points": [[206.5, 93.0], [209.0, 87.5], [215.0, 86.0], [221.0, 89.0], [222.5, 95.0], [219.0, 100.0], [212.5, 101.0], [208.0, 98.0]]},
+          {"type": "path", "color": [246, 238, 224], "fill": true, "soft_mm": 1.2, "points": [[60.0, 90.0], [70.0, 90.0], [80.0, 96.0], [84.0, 103.0], [82.0, 110.0], [76.0, 113.5], [66.0, 114.5], [58.0, 104.0]]},
+          {"type": "path", "color": [96, 72, 54], "fill": true, "soft_mm": 2, "points": [[60.0, 90.0], [72.0, 89.0], [80.0, 95.0], [76.0, 97.0], [68.0, 94.0], [62.0, 96.0]]},
+          {"type": "path", "color": [232, 176, 160], "fill": true, "soft_mm": 1.2, "points": [[188.5, 76.0], [185.5, 64.0], [184.0, 51.0], [188.5, 49.5], [194.0, 57.0], [197.0, 66.0], [194.5, 75.0]]},
+          {"type": "path", "color": [52, 40, 34], "fill": true, "soft_mm": 0.6, "points": [[170.0, 24.0], [190.0, 24.0], [196.0, 42.0], [192.0, 43.0], [188.8, 45.8], [186.3, 43.2], [183.5, 46.5], [181.5, 43.5], [178.8, 46.0], [177.0, 42.0], [172.0, 42.0]]},
+          {"type": "path", "color": [74, 52, 46], "fill": true, "soft_mm": 0.4, "points": [[232.2, 96.8], [238.0, 98.0], [238.0, 102.8], [234.0, 102.6], [231.6, 100.2]]}
+        ],
+        "relief": [
+          {"type": "fur", "angle": -20, "depth": 0.5, "length_mm": 0.8, "region": [0.12, 0.74, 0.36, 0.72], "feather": 0.06},
+          {"type": "fur", "angle": -62, "depth": 0.3, "length_mm": 0.5, "region": [0.62, 0.84, 0, 0.4], "feather": 0.06},
+          {"type": "fur", "angle": -14, "depth": 0.32, "length_mm": 0.45, "region": [0.8, 1, 0.34, 0.62], "feather": 0.06},
+          {"type": "fur", "angle": -45, "depth": 0.55, "length_mm": 0.95, "region": [0, 0.12, 0.36, 0.62], "feather": 0.06},
+          {"type": "fur", "angle": -80, "depth": 0.32, "length_mm": 0.6, "region": [0.1, 0.8, 0.72, 1], "feather": 0.06}
+        ]
+      }
+    },
+    {
+      "key": "bird",
+      "label": "Ptáček",
+      "glb": "bird.glb",
+      "motion": "bird",
+      "refine": {"smooth": 2, "eyes": {"iris": [0.02, 0.01, 0.006], "size": 1.2}},
+      "material": {"roughness": 0.8, "bump": 1.0},
+      "poses": ["Perch"],
+      "paint": {
+        "base": [96, 142, 172],
+        "back": [66, 98, 140],
+        "back_to": 0.4,
+        "belly": [250, 214, 70],
+        "belly_at": 0.5,
+        "legs": [120, 90, 70],
+        "legs_at": 0.86,
+        "muzzle": [250, 176, 48],
+        "muzzle_len": 0.08,
+        "marks": [
+          {
+            "type": "patches",
+            "color": [40, 70, 110],
+            "size_mm": 9,
+            "threshold": 0.6,
+            "region": [0.1, 0.7, 0.2, 0.6],
+            "alpha": 0.7
+          }
+        ],
+        "relief": [
+          {"type": "fur", "angle": -20, "depth": 0.45, "length_mm": 0.9, "region": [0, 1, 0, 1], "feather": 0.08}
+        ]
+      },
+      "extra": true
+    },
+    {
+      "key": "butterfly",
+      "label": "Motýlek",
+      "glb": "butterfly.glb",
+      "refine": {"smooth": 2, "eyes": {"at": [[142, 68.5], [155.5, 68.5]], "size": 1.4, "iris": [0.03, 0.015, 0.008], "bulge": 0.45}},
+      "material": {"roughness": 0.6},
+      "motion": "butterfly",
+      "anim": "Fly",
+      "time": 0.27,
+      "axes": [0, 1, 2],
+      "flip": [1, -1, 1],
+      "extra": true,
+      "paint": {
+        "base": [242, 150, 36],
+        "marks": [
+          {
+            "type": "patches",
+            "color": [70, 36, 24],
+            "size_mm": 10,
+            "threshold": 0.8,
+            "alpha": 0.8
+          },
+          {
+            "type": "spots",
+            "color": [252, 248, 240],
+            "n": 14,
+            "r": [1.2, 2.6],
+            "alpha": 0.95
+          }
+        ]
+      }
+    }
+  ],
+  "parked": [
+    {
+      "key": "alpaca",
+      "clip_for": {"run": "Gallop", "look": "2", "eat": "Eating", "play": "Headbutt", "lie": null},
+      "label": "Alpaka",
+      "glb": "alpaca.glb",
+      "motion": "walk",
+      "stride_rate": [0.3, 0.45],
+      "paint": {
+        "base": [236, 224, 202],
+        "belly": [252, 246, 234],
+        "belly_at": 0.5,
+        "legs": [210, 190, 165],
+        "legs_at": 0.74,
+        "muzzle": [120, 88, 66],
+        "muzzle_len": 0.08,
+        "marks": [
+          {
+            "type": "patches",
+            "color": [160, 112, 74],
+            "size_mm": 22,
+            "threshold": 0.6,
+            "region": [0.15, 0.85, 0.3, 0.7],
+            "alpha": 0.9
+          }
+        ]
+      }
+    }
+  ]
+}
