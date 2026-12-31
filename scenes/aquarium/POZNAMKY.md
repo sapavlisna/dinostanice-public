@@ -34,3 +34,7 @@ Oko: `down` posouva po sirce listu (svisla osa je tady sirka tvora), `forward` p
 ## turtle
 
 Mořskou želvu celou staví tools/make_turtle.py (vzdálenostní pole jako u vesmírných tvorů). Kreslí se z boku: shora by byl vidět celý krunýř, ale ve scéně je želva z boku a kresba by se roztekla. V póze `Sheet` visí ploutve dolů naplocho k divákovi, ať je na nich co vybarvovat; v `Swim` a `Fast` jimi máchá jako křídly. Oči přidává `refine.eyes`.
+
+## whale + dolphin
+
+Velrybu (keporkak) i delfína staví tools/make_whale.py. Kytovci mají ocasní ploutev vodorovně, z boku by z ní na listu byla jen čárka. V póze `Sheet` je proto ocas ohnutý (velrybě nahoru, delfínovi dolů jako při skoku) a ploutev stočená k divákovi, takže jde vybarvit celá. Velikost ve scéně je v render.js: velryba je největší tvor akvária, ale zdaleka ne v poměru ke skutečnosti.

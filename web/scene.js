@@ -13,6 +13,7 @@ import * as Rockets from './rockets.js';
 import * as Cosmos from './cosmos.js';
 import { seatGuests, swoop } from './feast.js';
 import { clearRow, freeX } from './obstacles.js';
+import { ramp, settle } from './crowd.js';
 import { LITE, pixelRatio } from './backdrops/landscape.js';
 
 /* Stanice: tajny odkaz /tv/<token> ze spravy. Holé /tv vezme odkaz, ke
@@ -648,6 +649,11 @@ function toward(value, goal, step) {
   return value + Math.max(-step, Math.min(step, goal - value));
 }
 
+/* Jako `toward`, ale k cíli dobrzdí, místo aby se zarazil. */
+function glide(value, goal, rate, dt) {
+  return toward(value, value + (goal - value) * Math.min(1, dt * 5), rate * dt);
+}
+
 /* Zastavky, otocky a cinnosti.
 
    Chodec ma planovac cinnosti (web/scenelogic.js): vetsinu casu jde, obcas
@@ -748,7 +754,7 @@ function updatePerch(a, dt) {
   if (s.phase === 'idle') {
     if (sceneTime < s.at || a.exiting || a.leaving || a.feed || a.hold || a.face !== a.dir
         || (a.plan && a.plan.act)) return;
-    const fx = a.xFrac + (a.xOff || 0), fy = a.yFrac + (a.yOff || 0) + (a.yDet || 0);
+    const fx = a.xFrac + (a.xOff || 0), fy = a.yFrac + (a.yOff || 0);
     const sp = freeSpot(a, 'leaf', { x: fx, y: fy, dx: P.reach.x, dy: P.reach.y });
     if (!sp) { s.at = sceneTime + 3; return; }
     claimPerch(sp.i, sceneTime + 60);
@@ -836,8 +842,8 @@ function rest(a, dt) {
    otaceji nahodne pri zastavkach. Letcu a plavcu se kolize netykaji.
    Tvoru je <= MAX_ACTORS, O(n^2) kazdy snimek je levne. */
 const LANE_TOL = 0.02;      // stejna draha = y se rovna v teto toleranci
-const STOP_AT = 1.05;       // nasobek prumerne delky tel: tady dojizdejici stoji
-const RESUME_AT = 1.25;     // ...a stoji, dokud odstup nepreroste tuhle mez
+const STOP_AT = 1.15;       // nasobek prumerne delky tel: tady dojizdejici stoji
+const RESUME_AT = 1.35;     // ...a stoji, dokud odstup nepreroste tuhle mez
 const MEET_AT = 1.35;       // protijdouci: vzdalenost, kdy se mensi otoci
 const MEET_CD_S = 4;        // po otocce ze setkani chvili neotacet znovu —
                             // jinak tvor sevreny mezi dvema protijdoucimi
@@ -848,18 +854,17 @@ const MEET_CD_S = 4;        // po otocce ze setkani chvili neotacet znovu —
 // postavani — vraci scene pestrost; tvor s trasou se toci podle trasy.
 const TURN_EVERY = [20, 45];
 
-/* Míjení bez otáčení. Dva chodci, kteří by se na obrazovce překrývali
-   (v podélné ose blíž než půl součtu délek těl, ve svislé blíž než SEP_Y),
-   se od sebe oba odsunou o půl chybějící vzdálenosti: tvory jdoucí vodorovně
-   to rozdělí do hloubky (jeden jde blíž k divákovi, druhý dál), tvory jdoucí
-   svisle (cestička) do stran. Odsun je posun navrch k dráze či trase
-   (`xOff`/`yOff`), plynulý a po minutí zmizí — chůze se nezastavuje a nikdo
-   se kvůli tomu neotáčí. Zastavení zbývá jen u dojíždění zezadu (traffic). */
-const SEP_Y = 0.05;         // minimální svislý odstup nohou (podíl výšky)
-const SEP_X = 1.1;          // ...a vodorovný, v násobcích půl součtu délek těl
-const OFF_RATE_Y = 0.09;    // podíl výšky za sekundu
+/* Míjení bez otáčení. Zvířata, která by se na obrazovce prolnula, se rozestoupí: kdo jde
+   vodorovně, do hloubky (jeden blíž k divákovi, druhý dál), kdo jde po cestičce svisle, do
+   stran. Kam přesně, počítá crowd.js i s obcházením keřů a pařezů; odsun je posun navrch
+   k dráze či trase (`xOff`/`yOff`, u ryb rovnou `row`), plynulý a po minutí zmizí — chůze se
+   nezastavuje a nikdo se kvůli tomu neotáčí. Zastavení zbývá jen u dojíždění zezadu (traffic). */
+const OFF_RATE_Y = 0.13;    // podíl výšky za sekundu
 const OFF_RATE_X = 0.12;    // podíl šířky za sekundu
-const OFF_MAX_X = 0.2;
+const ROW_RATE = 0.16;      // totéž pro ryby, které couvají a najíždějí k divákovi
+const ROW_SWAY = 0.012;     // jak daleko plavec pomalu couvá a najíždí k divákovi
+const EDGE = 0.03;          // o kolik smí odsun vyvést zvíře z pásu
+const met = { walk: new Map(), swim: new Map(), fly: new Map() };
 
 function bodyLenFrac(a) {
   return bodyFrac(a);
@@ -870,7 +875,7 @@ function footX(a) {
   return a.xFrac + (a.xOff || 0) + (a.perch ? a.perch.dx : 0);
 }
 function footY(a) {
-  return a.yFrac + (a.yOff || 0) + (a.yDet || 0) + (a.perch ? a.perch.dy : 0);
+  return a.yFrac + (a.yOff || 0) + (a.perch ? a.perch.dy : 0);
 }
 
 /* Řádek země, podle kterého se tvor zmenšuje do dálky. */
@@ -879,55 +884,61 @@ function groundRow(a) {
   return a.bf && a.bf.row != null ? a.bf.row : footY(a);
 }
 
-function separate(walkers) {
-  for (const a of walkers) { a.gx = 0; a.gy = 0; }
-  for (let i = 0; i < walkers.length; i++) {
-    for (let j = i + 1; j < walkers.length; j++) {
-      const a = walkers[i], b = walkers[j];
-      if (a.feed && b.feed) continue;          // u jidla ma kazdy svoje misto
-      const sx = (bodyLenFrac(a) + bodyLenFrac(b)) / 2 * SEP_X;
-      const dx = b.xFrac - a.xFrac, dy = b.yFrac - a.yFrac;
-      if (Math.abs(dx) >= sx || Math.abs(dy) >= SEP_Y) continue;
-      const vertical = Math.abs(a.vy || 0) + Math.abs(b.vy || 0)
-                     > Math.abs(a.vx || 0) + Math.abs(b.vx || 0);
-      // znamenko: a se vzdaluje od b; pri shode rozhodne poradi, ne nahoda
-      const tie = a.id < b.id ? 1 : -1;
-      if (vertical) {
-        const need = (sx - Math.abs(dx)) / 2;
-        const sg = Math.abs(dx) < 1e-3 ? tie : (dx > 0 ? -1 : 1);
-        a.gx += sg * need; b.gx -= sg * need;
-      } else {
-        const need = (SEP_Y - Math.abs(dy)) / 2;
-        const sg = Math.abs(dy) < 1e-3 ? tie : (dy > 0 ? -1 : 1);
-        a.gy += sg * need; b.gy -= sg * need;
-      }
-    }
-  }
-  for (const a of walkers) {
-    a.gx = Math.max(-OFF_MAX_X, Math.min(OFF_MAX_X, a.gx));
-    // nohy musi zustat na louce: mezi lesem a spodnim okrajem
-    a.gy = Math.max(0.505 - a.yFrac, Math.min(0.965 - a.yFrac, a.gy));
-  }
+/* Jde zvíře po trase spíš napříč řádky než podél nich? */
+function climbing(a) {
+  if (!a.route) return false;
+  const [p, q] = segAt(a.route.path, a.route.seg);
+  return Math.abs(q.y - p.y) * aspect() > Math.abs(q.x - p.x);
 }
 
-/* Keř, pařez nebo kmen zvíře obejde celé před ním, nebo celé za ním (`yDet`, viz
-   obstacles.js). Skok na list míří přímo ke stéblu, ten překážky neřeší. */
-const DETOUR_RATE = 0.16;   // podíl výšky za sekundu
-const ROW_SWAY = 0.012;     // jak daleko plavec pomalu couvá a najíždí k divákovi
-function detour(a, dt) {
-  if (a.homeRow != null) {
-    const want = a.homeRow + Math.sin(sceneTime * a.swayRate * 0.7 + a.swayPh * 2) * ROW_SWAY;
-    a.row = toward(a.row, clearRow(solids, a.xFrac, a.homeRow, want, bodyFrac(a), aspect(), depthScale,
-                                   a.sides || (a.sides = new Map())), DETOUR_RATE * dt);
-    return;
+let cramped = [];           // dvojice chodců, kteří se vedle sebe nevejdou (řeší traffic)
+
+/* Za okrajem se tvor přesune na druhou stranu scény: jeho vliv na ostatní tam musí být nulový,
+   jinak by při přeskoku cukli. */
+function seen(a) {
+  return ramp(Math.abs(a.xFrac - 0.5), 0.6, 0.74);
+}
+
+function spread() {
+  const asp = aspect();
+  const lenAt = (a, row) => sizeFrac(a) * depthScale(row) * a.m3.length / a.m3.sizePx;
+  const clear = (a, x, home, len) => {
+    const sides = a.sides || (a.sides = new Map());
+    return (row) => clearRow(solids, x, home, row, len, asp, depthScale, sides);
+  };
+  const groups = { walk: [], swim: [], fly: [] };
+  for (const a of actors) {
+    if (a.leaving) continue;
+    if (a.homeRow != null) {
+      const len = lenAt(a, a.homeRow);
+      const y = a.homeRow + Math.sin(sceneTime * a.swayRate * 0.7 + a.swayPh * 2) * ROW_SWAY;
+      const rows = a.band.rows;
+      groups.swim.push({ a, id: a.id, x: a.xFrac, y, len, seen: seen(a),
+                         lo: Math.min(...rows) - EDGE, hi: Math.max(...rows) + 2 * EDGE,
+                         free: 1, z: a.yFrac, tall: halfHeight(a, a.homeRow) * 2, clear: clear(a, a.xFrac, a.homeRow, len) });
+    } else if (a.motion === 'walk') {
+      const jumping = a.perch && a.perch.phase !== 'idle';
+      const len = lenAt(a, a.yFrac), x = a.xFrac + (a.xOff || 0);
+      // nohy musi zustat na zemi, kde se smi chodit
+      const free = a.route || a.feed;
+      const b = { a, id: a.id, x, y: a.yFrac, len, seen: seen(a), up: climbing(a),
+                  lo: Math.min(a.yFrac, free ? 0.505 : a.band.y0 - EDGE), hi: Math.max(a.yFrac, free ? 0.965 : Math.min(0.965, a.band.y1 + EDGE)),
+                  free: 1 - 0.8 * a.mix, clear: clear(a, x, a.yFrac, len) };
+      if (a.seat) { b.guest = true; b.lo = b.hi = a.yFrac; }
+      if (jumping) { b.y = b.lo = b.hi = a.yFrac + (a.yOff || 0); b.clear = null; }
+      groups.walk.push(b);
+    } else if (a.motion === 'fly' && !a.swoop && !a.meal) {
+      groups.fly.push({ a, id: a.id, seen: seen(a), x: a.xFrac, y: a.yFrac, len: lenAt(a, a.yFrac), lo: a.band.y0, hi: a.band.y1, free: 1 });
+    }
   }
-  if (a.motion !== 'walk') return;
-  const base = a.yFrac + (a.yOff || 0);
-  const jumping = a.perch && a.perch.phase !== 'idle';
-  const want = jumping ? base + (a.yDet || 0)
-    : clearRow(solids, a.xFrac + (a.xOff || 0), a.yFrac, base, bodyFrac(a), aspect(), depthScale,
-               a.sides || (a.sides = new Map()));
-  a.yDet = a.yDet === undefined ? want - base : toward(a.yDet, want - base, DETOUR_RATE * dt);
+  for (const [kind, list] of Object.entries(groups)) {
+    const tight = settle(list, met[kind], asp);
+    if (kind === 'walk') cramped = tight;
+    for (const b of list) {
+      if (kind === 'swim') b.a.wantRow = b.row;
+      else { b.a.gx = b.side; b.a.gy = b.row - b.a.yFrac; }
+    }
+  }
 }
 
 /* Rozehrana cinnost, kterou nejde prerusit otockou (klip, sed, leh). */
@@ -963,38 +974,46 @@ function holdStill(a) {
   a.blocked = true;   // co dela pri delsim cekani, vybira planovac (wait)
 }
 
+/* Kdo se v úzkém průchodu zastavil jen tak a čeká se za ním, jde dál, ať nevznikne zácpa. */
+function makeWay(a) {
+  if (a.hold === 'route') a.holdUntil = Math.min(a.holdUntil, sceneTime + 0.5);
+  const act = !a.hold && a.plan && a.plan.act;
+  if (act && act.kind !== 'move' && !act.cut) Logic.interrupt(act);
+}
+
+/* Kdo se vedle druhého nevejde (`cramped`): dojíždějící zastaví, dokud se odstup nezvětší,
+   z protijdoucích se jeden otočí. Na širokém pásu se zvířata rozestoupí a sem nedojde. */
 function traffic() {
-  const walkers = actors.filter(a => a.motion === 'walk' && !a.leaving);
-  separate(walkers);
-  for (let i = 0; i < walkers.length; i++) {
-    for (let j = i + 1; j < walkers.length; j++) {
-      const a = walkers[i], b = walkers[j];
-      if (a.feed || b.feed) continue;          // kdo bezi k jidlu, nestoji ve fronte
-      if (a.dir !== b.dir || Math.abs(footY(a) - footY(b)) > LANE_TOL) continue;
-      const gap = b.xFrac - a.xFrac;
-      if (Math.abs(gap) > 0.5) continue;         // pres okraj se srazky neresi
-      const len = (bodyLenFrac(a) + bodyLenFrac(b)) / 2;
-      // dojizdeni: zastavi ten vzadu (hystereze proti cukani stop-start)
+  for (const { a: { a }, b: { a: b } } of cramped) {
+    if (a.feed || b.feed) continue;            // kdo bezi k jidlu, nestoji ve fronte
+    const gap = b.xFrac - a.xFrac, len = (bodyLenFrac(a) + bodyLenFrac(b)) / 2;
+    if (a.dir === b.dir) {
+      // hystereze proti cukani stop-start
       const back = (gap > 0) === (a.dir > 0) ? a : b;
       if (!back.exiting && Math.abs(gap) < len * (back.blocked ? RESUME_AT : STOP_AT)) {
         holdStill(back);
+        makeWay(back === a ? b : a);
       }
+    } else if ((gap > 0) === (a.dir > 0) && Math.abs(gap) > len * 0.6 && Math.abs(gap) < len * MEET_AT) {
+      const turns = [a, b].filter(v => !v.route && !v.exiting && v.face === v.dir && !(v.meetCd > sceneTime) && inView(v));
+      const v = turns.sort((p, q) => bodyLenFrac(p) - bodyLenFrac(q))[0];
+      if (!v) continue;
+      v.dir = -v.dir;
+      v.meetCd = sceneTime + MEET_CD_S;
+      if (Number.isFinite(v.turnAt)) v.turnAt = sceneTime + span(turnEvery(v.motion));
     }
   }
 }
 
 /* Míjení plavců (`dodge` v definici pohybu). Plavci nezastavují ani se neřadí
-   do fronty jako chodci — když se dva potkají v téže hloubce, uhnou si: menší
-   nahoru, větší dolů, a po minutí se vrátí ke své dráze. Uhnutí jen posune cíl
-   hloubky, o zbytek se stará swimDepth, takže je plynulé a nikdo nestojí.
+   do fronty jako chodci. Od těla se drží v hloubce scény (spread), a když se potkají ve
+   stejné výšce, ještě si trochu uhnou: menší nahoru, větší dolů, a po minutí se vrátí ke
+   své dráze. Uhnutí jen posune cíl, o zbytek se stará swimDepth.
 
-   Aby se uhýbání nerozkmitalo, drží se dvou pravidel: rozhoduje se podle
-   CÍLOVÉ hloubky (swimTargetY), ne podle aktuální, a jednou začaté míjení
-   se pamatuje, dokud se ryby v x opravdu neminou (DODGE_X_OUT > DODGE_X).
-   Bez prvního uhnutí ruší podmínku, která ho vyvolalo, bez druhého se vypne
-   v půlce míjení — v obou případech ryba mezi drahami cuká nahoru a dolů. */
-const DODGE_X = 1.8;       // násobek délky těla, od kterého se plavci uhýbají
-const DODGE_X_OUT = 3.0;   // ...a drží uhnuté, dokud se v x opravdu neminou
+   Aby se uhýbání nerozkmitalo, rozhoduje se podle CÍLOVÉ výšky (swimTargetY), ne podle
+   aktuální, kdo jde nahoru, se vybere jednou za setkání, a uhnutí s blížením plynule roste. */
+const DODGE_X = 1.2;       // násobek délky těla, kde je uhnutí plné
+const DODGE_X_OUT = 2.6;   // ...a kde začíná
 
 /* Cílová hloubka plavce bez vlnění a bez uhnutí: dráha, nebo jídlo, když ryba
    loví. Míjení se rozhoduje podle ní, ne podle `yFrac` — v tom je vlnění i už
@@ -1003,44 +1022,30 @@ function swimTargetY(a) {
   return a.feed && !a.feed.gone ? a.feed.y : a.restY;
 }
 
-/* Rozehraná míjení: "idA|idB" -> která z dvojice jde nahoru. Drží se přes
-   snímky, protože o uhnutí se rozhoduje jednou za míjení, ne pořád znovu. */
+/* Rozehraná setkání: "idA|idB" -> která z dvojice jde nahoru. */
 const dodging = new Map();
 
 function swimTraffic() {
   const fish = actors.filter(a => motionCfg(a.motion).dodge && !a.leaving);
-  for (const a of fish) { a.dodge = 0; a.dodgeGap = Infinity; }
+  for (const a of fish) a.dodge = 0;
   const live = new Set();
   for (let i = 0; i < fish.length; i++) {
     for (let j = i + 1; j < fish.length; j++) {
       const a = fish[i], b = fish[j];
-      if (Math.abs(swimTargetY(a) - swimTargetY(b)) > LANE_TOL * 2) continue;
-      const gap = Math.abs(a.xFrac - b.xFrac);
-      if (gap > 0.5) continue;                   // pres okraj se nikdo nemiji
       const len = (bodyLenFrac(a) + bodyLenFrac(b)) / 2;
+      const k = ramp(Math.abs(a.xFrac - b.xFrac), len * DODGE_X, len * DODGE_X_OUT)
+              * seen(a) * seen(b) * ramp(Math.abs(swimTargetY(a) - swimTargetY(b)), LANE_TOL, LANE_TOL * 4);
+      if (k <= 0) continue;
       const key = a.id < b.id ? `${a.id}|${b.id}` : `${b.id}|${a.id}`;
-      let pair = dodging.get(key);
-      if (!pair) {
-        if (gap > len * DODGE_X) continue;
-        // kdo jde nahoru, se rozhodne jednou za mijeni: mensi nahoru. Kdyby se
-        // to pocitalo kazdy snimek, u podobne velkych ryb (bodyLenFrac se meni
-        // s hloubkou) by znamenka prehazovala tam a zpet
-        pair = { up: bodyLenFrac(a) <= bodyLenFrac(b) ? a.id : b.id };
-        dodging.set(key, pair);
-      } else if (gap > len * DODGE_X_OUT) {
-        continue;    // minuly se; uklid resi sweep pod cyklem
-      }
+      if (!dodging.has(key)) dodging.set(key, bodyLenFrac(a) <= bodyLenFrac(b) ? a.id : b.id);
       live.add(key);
-      // vic protijezdcu naraz: rozhoduje ten nejblizsi. Bez toho by uhnuti
-      // prepsal posledni par v iteraci a ryba by preskakovala mezi +1 a -1
-      for (const x of [a, b]) {
-        if (gap >= x.dodgeGap) continue;
-        x.dodgeGap = gap;
-        x.dodge = pair.up === x.id ? -1 : 1;
-      }
+      const up = dodging.get(key) === a.id ? -1 : 1;
+      a.dodge += up * k;
+      b.dodge -= up * k;
     }
   }
-  for (const key of dodging.keys()) if (!live.has(key)) dodging.delete(key);
+  for (const a of fish) a.dodge = Math.max(-1, Math.min(1, a.dodge));
+  for (const key of [...dodging.keys()]) if (!live.has(key)) dodging.delete(key);
 }
 
 /* Hloubka plavce. Ryba nemá jet po pravítku, ale zastávky ani odrazy od kraje
@@ -1060,7 +1065,7 @@ function swimDepth(a, dt, cfg) {
   const dodge = (a.dodge || 0) * (cfg.dodge || 0) * (hunt ? 0.6 : 1);
   const want = swimTargetY(a) + dodge;
   const goal = Math.max(a.band.y0, Math.min(a.band.y1, want));
-  a.homeY = toward(a.homeY, goal, dt * (cfg.chase || 0.12));
+  a.homeY = glide(a.homeY, goal, cfg.chase || 0.12, dt);
   const k = depthScale(a.row != null ? a.row : a.homeY);
   let y = a.homeY;
   if (cfg.sway) y += Math.sin(sceneTime * a.swayRate + a.swayPh) * cfg.sway * k;
@@ -1087,6 +1092,7 @@ function update(dt) {
     }
   }
   updateFoods();
+  spread();
   traffic();
   swimTraffic();
   for (const a of actors) {
@@ -1099,8 +1105,9 @@ function update(dt) {
     if (a.motion === 'space') { updateSpace(a, dt); continue; }
     if (a.swoop) { updateSwoop(a, dt); continue; }
     if (a.motion === 'fly' && a.meal) airMeal(a, dt);
-    a.yOff = toward(a.yOff || 0, a.gy || 0, OFF_RATE_Y * dt);
-    a.xOff = toward(a.xOff || 0, a.gx || 0, OFF_RATE_X * dt);
+    a.yOff = glide(a.yOff || 0, a.gy || 0, OFF_RATE_Y, dt);
+    a.xOff = glide(a.xOff || 0, a.gx || 0, OFF_RATE_X, dt);
+    if (a.wantRow != null) a.row = glide(a.row, a.wantRow, ROW_RATE, dt);
     if (a.feed && a.feed.sink) hunt(a);
     else if (a.feed) feast(a, dt);
     // obcasna otocka (viz turnEvery): u chodce bez trasy jediny zdroj zmeny
@@ -1175,7 +1182,6 @@ function update(dt) {
       }
     }
   }
-  for (const a of actors) detour(a, dt);
 }
 
 /* Prekvapeni z mobilu (bod 11): zprava `feed` shodi do sceny darek. Po dopadu se otevre
@@ -1288,6 +1294,9 @@ function feast(a, dt) {
     if (!act.cut) Logic.interrupt(act);
     return;
   }
+  // zastávka na trase nebo fronta z doby před jídlem: jinak by ho plánovač pořád dokola
+  // stavěl a hostina zvedala, a zvíře by kmitalo mezi stáním a chůzí
+  if (a.hold) { a.hold = ''; a.blocked = false; }
   const dx = a.seat.x - a.xFrac, dy = a.seat.y - a.yFrac;
   if (Math.abs(dx) > 0.006 || Math.abs(dy) > 0.004) {
     if (Math.abs(dx) > 0.006) a.dir = dx > 0 ? 1 : -1;

@@ -12,7 +12,7 @@ Vybarvená fotka sedne na kůži jednou transformací a drží ve všech pózác
 
 ![Od šablony k tvorovi ve scéně](docs/img/retez-axolotl.jpg)
 
-Druhá krajina je akvárium — sedm druhů ryb a mořská želva plavou ve čtyřech hloubkách, uhýbají si
+Druhá krajina je akvárium — sedm druhů ryb, mořská želva, velryba a delfín plavou ve čtyřech hloubkách, uhýbají si
 a slétají se k vločkám, které z mobilu padají na hladinu a klesají ke dnu.
 
 ![Akvárium](docs/img/scena-akvarium.jpg)
@@ -270,7 +270,7 @@ Sedm krajin i s noční variantou (každá je složka `scenes/<klíč>/`). **Kř
 Tyrannosaurus, Velociraptor, Triceratops, Stegosaurus, Parasaurolophus
 a Apatosaurus chodí po břehu, drak a ptakoještěr létají nad lagunou (stejná
 sada má i noční variantu). **Akvárium** (16–22): klaunská rybka, žralok,
-čtverzubec, mečoun, perutýn, manta, axolotl a mořská želva. **Les**: srnka, liška, kůň,
+čtverzubec, mečoun, perutýn, manta, axolotl, mořská želva, velryba a delfín. **Les**: srnka, liška, kůň,
 pejsek, jelen, vlk a zajíc na louce s cestičkou a se dvěma kmeny, na které
 sedají ptáci. Ptáček a motýlek nemají vlastní list — jejich okénko je v rohu
 listu každého zvířete a uloží se, jen když ho dítě vybarví. **Louka**: beruška,

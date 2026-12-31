@@ -414,8 +414,8 @@ WebGL vrstvě mezi tvory. Geometrie se počítá v `web/backdrops/kit3d.js`
 `Scene3D` je sám vypne.
 
 Co kde stojí, je v `web/backdrops/<název>.layout.js` (jen čísla). Chodec překážku
-obejde celý před ní, nebo celý za ní: `clearRow()` mu k řádku dráhy a odsunům přičte
-opravu `yDet`, stranu určuje dráha. Funguje to jen tehdy, když dráha ani trasa
+obejde celý před ní, nebo celý za ní: `clearRow()` mu opraví řádek
+dráhy i s odsuny, stranu určuje dráha. Funguje to jen tehdy, když dráha ani trasa
 překážku neprotíná a mezi sousedními řádky překážek je místo na tělo — hlídá to
 `tests/js/obstacles.test.js`. **Po změně rozmístění, drah, tras nebo měřítka tvorů ho
 pusť**; hláška řekne, která trasa se s čím kříží.
@@ -722,27 +722,29 @@ není z čeho tempo počítat). Svislý pohyb se skládá ze tří vrstev:
 - `wave` — dech plavce: mírné zvlnění, amplituda se škáluje perspektivou
   (`depthScale`).
 
-Když se setkají ryby v **téže hloubce**, uhýbají si navzájem. Pravidla:
+Když se setkají ryby v **téže výšce**, uhnou si o kousek i svisle (`swimTraffic`): menší
+nahoru, větší dolů. `dodge` je posun jedné ryby, rozestup páru je jeho dvojnásobek a musí
+zůstat pod rozestupem drah. Při lovu se krátí (faktor 0,6), aby ryba na jídlo dosáhla.
+Těla od sebe drží hlavně míjení do hloubky, viz níž.
 
-1. **Rozhodnutí se počítá ze stabilní cílové hloubky**, nikoliv aktuální
-   (`swimTargetY`: přidělená dráha nebo pozice jídla). Bez toho by vlnění i
-   už započítané uhnutí rušily podmínku, která uhnutí vyvolala — přepínač
-   uhýbání pak měnil stav 9 až 38× za sekundu a ryba se viditelně třásla.
+#### Míjení zvířat (`web/crowd.js`)
 
-2. **Jednou začaté míjení se pamatuje** přes snímky (`dodging` Map) a **drží
-   až do skutečného minutí v ose x** (hystereze `DODGE_X` = 1,8 pro spuštění,
-   `DODGE_X_OUT` = 3,0 pro ukončení). Znaménko (která ryba jde nahoru) se
-   rozhodne jednou na začátku míjení (menší ryba nahoru) a dál se nemění;
-   při více protijezdcích rozhoduje nejbližší, ne pořadí v poli.
+Chodci, plavci i letci se míjejí do hloubky: jeden jde blíž k divákovi, druhý dál. `spread()`
+ve `web/scene.js` každý krok posbírá, kam zvířata vedou jejich dráhy, `settle()` z toho spočítá
+řádky, na kterých si těla nelezou do sebe ani do překážek, a scéna k nim zvířata plynule
+dosune (`xOff`/`yOff`, u ryb `row`). Kdo jde po cestičce napříč řádky, uhýbá do strany.
+Aby se zvířata netřásla, platí:
 
-3. **`dodge` je posun jedné ryby**, takže rozestup míjejícího se páru je jeho
-   dvojnásobek — a ten musí zůstat pod rozestupem drah, jinak uhýbající ryba
-   doplave na hloubku souseda a rozhoupe i ryby tam. Při lovu se `dodge` krátí
-   (faktor 0,6), aby ryba na jídlo dosáhla a přitom nestála v těle druhé.
+1. **Počítá se z drah, ne z posunutých poloh.** Odsun tak nemění podmínku, která ho vyvolala.
+2. **Odstup s blížením plynule roste od nuly** (`ramp`). Když se na hranici zapínal naráz,
+   zvíře přes ni kmitalo každý snímek.
+3. **Kdo jde vepředu, se vybere jednou za setkání** a pamatuje se (`met`). Změní se jen, když
+   se dráhy opravdu prohodí nebo na té straně není místo.
+4. **Za okrajem vliv zvířete mizí** (`seen`), protože tam přeskakuje na druhou stranu scény.
 
-Měřeno na 14 rybách po 60 s scénického času: bez těchto pravidel 23,5 viditelné
-změny svislého směru za sekundu a jedno uhnutí dlouhé 20 ms, s nimi 0,2 změny
-za sekundu a uhnutí, které vydrží celé míjení (3–13 s, u konvoje i 30 s).
+Dvojice, na kterou nezbylo místo (dva hadi na jedné cestičce), se vrátí jako těsná a řeší ji
+`traffic()`: dojíždějící počká, z protijdoucích se jeden otočí. Hosté u jídla mají svá místa
+a mezi sebou se už nerozestupují. Hlídá `tests/js/crowd.test.js`.
 
 ### Lišta dole (`web/roster.js`)
 Vlevo obsazení scény po typech, vpravo posledních pět příchodů a odchodů: typ a

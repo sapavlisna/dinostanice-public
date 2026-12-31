@@ -11,7 +11,7 @@
 export const SLOPE = 4.4;
 export const depthOf = (row, H) => (row - 0.5) * SLOPE * H;
 
-const BODY_DEEP = 0.3;      // polovina hloubky zvířete natočeného k divákovi, v délkách těla
+export const BODY_DEEP = 0.3;      // polovina hloubky zvířete natočeného k divákovi, v délkách těla
 const RAMP = 0.10;          // jak daleko před překážkou (podíl šířky) začne uhýbat
 const SLACK = 0.09;         // o kolik je hranice volnější na začátku náběhu
 

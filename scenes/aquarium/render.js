@@ -69,7 +69,7 @@ export default {
         puffer: 0.68, lionfish: 0.66, anglerfish: 0.74, seahorse: 0.50,
         axolotl: 0.52,
         turtle: 1.10, ray: 1.10, manta: 1.10, swordfish: 1.05,
-        barracuda: 1.00, shark: 1.45, whale: 1.60, orca: 1.55,
+        barracuda: 1.00, shark: 1.45, dolphin: 1.20, whale: 2.55, orca: 1.55,
       },
       scaleDefault: 0.85,
       speedSize: 0.45, beatSize: -0.55,

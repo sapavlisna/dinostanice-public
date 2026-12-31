@@ -136,7 +136,7 @@ dopisuje `tools/make_dvorek.py`; odvozeniny nesou stejnou licenci. **CC BY 3.0 v
 ## Vlastní modely
 
 Bez cizí předlohy, spočítané skripty v `tools/`: ptáček (`make_bird.py`), motýl (`make_butterfly.py`),
-mořská želva (`make_turtle.py`), zajíc (`make_hare.py`; kostra a klipy jsou z lišky
+mořská želva (`make_turtle.py`), velryba a delfín (`make_whale.py`), zajíc (`make_hare.py`; kostra a klipy jsou z lišky
 Quaternius *Ultimate Animated Animal Pack*, CC0), rakety a další stroje scény Kosmodrom a všechno ve scéně Vesmír
 (`make_rocket.py`, `make_space.py`). Soubory `*_clips.glb` u dinosaurů jsou modely Quaternia (CC0)
 s dopsanými klipy.

@@ -543,6 +543,64 @@
   "stride": 0.62
  },
  {
+  "key": "whale",
+  "label": "Velryba",
+  "motion": "swim",
+  "scene": "aquarium",
+  "glb": "/models3d/whale.glb",
+  "texture": "/models3d/whale_texture.png",
+  "clips": {
+   "Fast": "Fast",
+   "Sheet": "Sheet",
+   "Swim": "Swim"
+  },
+  "clipFor": {
+   "move": "Swim",
+   "fast": "Fast"
+  },
+  "pose": "Sheet",
+  "size": 5.11,
+  "bump": "/models3d/whale_bump.png",
+  "material": {
+   "roughness": 0.42,
+   "bump": 0.8
+  },
+  "strideRate": [
+   0.16,
+   0.22
+  ],
+  "stride": 0.62
+ },
+ {
+  "key": "dolphin",
+  "label": "Delfín",
+  "motion": "swim",
+  "scene": "aquarium",
+  "glb": "/models3d/dolphin.glb",
+  "texture": "/models3d/dolphin_texture.png",
+  "clips": {
+   "Fast": "Fast",
+   "Sheet": "Sheet",
+   "Swim": "Swim"
+  },
+  "clipFor": {
+   "move": "Swim",
+   "fast": "Fast"
+  },
+  "pose": "Sheet",
+  "size": 3.67,
+  "bump": "/models3d/dolphin_bump.png",
+  "material": {
+   "roughness": 0.3,
+   "bump": 0.5
+  },
+  "strideRate": [
+   0.5,
+   0.64
+  ],
+  "stride": 0.7
+ },
+ {
   "key": "deer",
   "label": "Srnka",
   "motion": "walk",
